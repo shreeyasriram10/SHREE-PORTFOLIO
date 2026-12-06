@@ -34,4 +34,4 @@ styles.css   theme, layout, responsive rules
 ## Author
 Built by [Shreeya S](https://github.com/shreeyasriram10).
 
-License: not yet specified.
+License: [MIT](LICENSE).
