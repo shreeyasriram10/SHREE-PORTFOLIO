@@ -71,24 +71,17 @@ const certifications = [
 ];
 
 const iconForCategory = { "AI / ML": "fa-brain", "Full-stack": "fa-code", "Web applications": "fa-window-maximize", "Data analysis": "fa-chart-column", "Social impact": "fa-hand-holding-heart", Other: "fa-folder-open" };
-
 const $ = (selector) => document.querySelector(selector);
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-let initialised = false;
-const revealClass = () => (initialised ? "pop" : "reveal");
-const stagger = (index) => `--stagger:${Math.min(index, 8) * 0.07}s`;
 
 function renderSkills(query = "") {
     const normalized = query.toLowerCase().trim();
     const filtered = skillGroups.filter(([, , skills]) => skills.some((skill) => skill.toLowerCase().includes(normalized)));
-    $("#skillsGrid").innerHTML = filtered.map(([name, icon, skills], index) => `<article class="skill-category tilt ${revealClass()}" data-tilt="4" style="${stagger(index)}"><h3><span>${name}</span><i class="fa-solid ${icon}" aria-hidden="true"></i></h3><div class="skill-tags">${skills.filter((skill) => skill.toLowerCase().includes(normalized)).map((skill) => `<span class="skill-tag">${skill}</span>`).join("")}</div></article>`).join("");
+    $("#skillsGrid").innerHTML = filtered.map(([name, icon, skills]) => `<article class="skill-category reveal visible"><h3><span>${name}</span><i class="fa-solid ${icon}" aria-hidden="true"></i></h3><div class="skill-tags">${skills.filter((skill) => skill.toLowerCase().includes(normalized)).map((skill) => `<span class="skill-tag">${skill}</span>`).join("")}</div></article>`).join("");
     $("#skillsEmpty").hidden = filtered.length > 0;
-    afterRender();
 }
 
 function renderExperience() {
-    $("#experienceList").innerHTML = experiences.map((item, index) => `<article class="experience-item reveal" style="${stagger(index)}"><div class="experience-date">${item.date}</div><div class="experience-card tilt" data-tilt="3"><h3>${item.role}</h3><p class="experience-meta">${item.org} · ${item.mode}</p><details><summary>View contributions</summary><ul>${item.bullets.map((bullet) => `<li>${bullet}</li>`).join("")}</ul></details></div></article>`).join("");
+    $("#experienceList").innerHTML = experiences.map((item) => `<article class="experience-item reveal visible"><div class="experience-date">${item.date}</div><div class="experience-card"><h3>${item.role}</h3><p class="experience-meta">${item.org} · ${item.mode}</p><details><summary>View contributions</summary><ul>${item.bullets.map((bullet) => `<li>${bullet}</li>`).join("")}</ul></details></div></article>`).join("");
 }
 
 function renderProjects() {
@@ -99,12 +92,12 @@ function renderProjects() {
         const searchable = [project.name, project.category, project.problem, project.contribution, ...project.tags].join(" ").toLowerCase();
         return matchesFilter && searchable.includes(query);
     });
-    $("#projectsGrid").innerHTML = visible.map((project, index) => {
-        const links = project.repo ? `<a href="${githubBase}${project.repo}" target="_blank" rel="noreferrer">GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : "";
-        return `<article class="project-card tilt ${Number(project.number) <= 3 ? "project-highlight" : ""} ${revealClass()}" data-tilt="4" style="${stagger(index)}"><div class="project-top"><span class="project-number">${project.number} / 15</span><i class="project-icon fa-solid ${iconForCategory[project.category] || iconForCategory.Other}" aria-hidden="true"></i></div><p class="project-category">${project.category}</p><h3>${project.name}</h3><p class="project-problem"><strong>Problem:</strong> ${project.problem}</p><p><strong>Contribution:</strong> ${project.contribution}</p><div class="project-tags">${project.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}</div>${project.evidence ? `<p class="project-evidence"><i class="fa-solid fa-circle-check"></i> ${project.evidence}</p>` : ""}${links ? `<div class="project-links">${links}</div>` : `<p class="unverified">Links not published</p>`}</article>`;
+    $("#projectsGrid").innerHTML = visible.map((project) => {
+        const repoLink = project.repo ? `<a href="${githubBase}${project.repo}" target="_blank" rel="noreferrer">GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : "";
+        const links = repoLink;
+        return `<article class="project-card ${Number(project.number) <= 3 ? "project-highlight" : ""} reveal visible"><div class="project-top"><span class="project-number">${project.number} / 15</span><i class="project-icon fa-solid ${iconForCategory[project.category] || iconForCategory.Other}" aria-hidden="true"></i></div><p class="project-category">${project.category}</p><h3>${project.name}</h3><p class="project-problem"><strong>Problem:</strong> ${project.problem}</p><p><strong>Contribution:</strong> ${project.contribution}</p><div class="project-tags">${project.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}</div>${project.evidence ? `<p class="project-evidence"><i class="fa-solid fa-circle-check"></i> ${project.evidence}</p>` : ""}${links ? `<div class="project-links">${links}</div>` : `<p class="unverified">Links not published</p>`}</article>`;
     }).join("");
     $("#projectsEmpty").hidden = visible.length > 0;
-    afterRender();
 }
 
 function renderFilters() {
@@ -120,133 +113,15 @@ function renderFilters() {
 }
 
 function renderLeadership() {
-    $("#leadershipGrid").innerHTML = leadership.map(([title, meta, description, icon], index) => `<article class="leadership-card tilt reveal" data-tilt="4" style="${stagger(index)}"><i class="${icon === "fa-google" ? "fa-brands" : "fa-solid"} ${icon}" aria-hidden="true"></i><h3>${title}</h3><p class="experience-meta">${meta}</p><p>${description}</p></article>`).join("");
+    $("#leadershipGrid").innerHTML = leadership.map(([title, meta, description, icon]) => `<article class="leadership-card reveal visible"><i class="fa-solid ${icon}" aria-hidden="true"></i><h3>${title}</h3><p class="experience-meta">${meta}</p><p>${description}</p></article>`).join("");
 }
 
 function renderCertifications(query = "") {
     const filtered = certifications.filter(([name, issuer]) => `${name} ${issuer}`.toLowerCase().includes(query.toLowerCase().trim()));
-    $("#certificationsGrid").innerHTML = filtered.map(([name, issuer], index) => `<article class="cert-card ${revealClass()}" style="${stagger(index)}"><span class="cert-badge"><i class="fa-solid fa-award" aria-hidden="true"></i></span><div><h3>${name}</h3><p>${issuer}</p></div></article>`).join("");
+    $("#certificationsGrid").innerHTML = filtered.map(([name, issuer]) => `<article class="cert-card reveal visible"><h3>${name}</h3><p>${issuer}</p></article>`).join("");
     $("#certsEmpty").hidden = filtered.length > 0;
-    afterRender();
 }
 
-/* ---------- Motion helpers ---------- */
-let revealObserver;
-function afterRender() {
-    if (!revealObserver) return;
-    document.querySelectorAll(".reveal:not(.visible)").forEach((element) => revealObserver.observe(element));
-    bindTilt();
-}
-
-function bindTilt() {
-    if (!finePointer || reduceMotion) return;
-    document.querySelectorAll(".tilt:not([data-tilt-bound])").forEach((card) => {
-        card.dataset.tiltBound = "1";
-        const max = Number(card.dataset.tilt) || 8;
-        card.addEventListener("pointermove", (event) => {
-            const rect = card.getBoundingClientRect();
-            const x = (event.clientX - rect.left) / rect.width;
-            const y = (event.clientY - rect.top) / rect.height;
-            card.classList.add("tilting");
-            card.style.setProperty("--ry", `${(x - 0.5) * max * 2}deg`);
-            card.style.setProperty("--rx", `${(0.5 - y) * max * 2}deg`);
-            card.style.setProperty("--mx", `${x * 100}%`);
-            card.style.setProperty("--my", `${y * 100}%`);
-        });
-        card.addEventListener("pointerleave", () => {
-            card.classList.remove("tilting");
-            card.style.setProperty("--rx", "0deg");
-            card.style.setProperty("--ry", "0deg");
-        });
-    });
-}
-
-function setupRotator() {
-    const el = $("#rotator");
-    const words = ["web applications", "applied AI tools", "data dashboards", "hackathon prototypes", "accessible interfaces"];
-    if (!el || reduceMotion) return;
-    let word = 0, chars = words[0].length, deleting = true;
-    function tick() {
-        const current = words[word];
-        chars += deleting ? -1 : 1;
-        el.textContent = current.slice(0, chars) || "\u200b";
-        let delay = deleting ? 40 : 75;
-        if (!deleting && chars === current.length) { deleting = true; delay = 1800; }
-        else if (deleting && chars === 0) { deleting = false; word = (word + 1) % words.length; delay = 250; }
-        setTimeout(tick, delay);
-    }
-    setTimeout(tick, 2600);
-}
-
-function setupCounters() {
-    const counters = document.querySelectorAll("[data-count]");
-    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        const target = Number(el.dataset.count);
-        observer.unobserve(el);
-        if (reduceMotion) { el.textContent = target; return; }
-        const start = performance.now();
-        (function step(now) {
-            const t = Math.min((now - start) / 1400, 1);
-            el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
-            if (t < 1) requestAnimationFrame(step);
-        })(start);
-    }), { threshold: 0.6 });
-    counters.forEach((counter) => observer.observe(counter));
-}
-
-function showToast(message) {
-    const toast = $("#toast");
-    toast.textContent = message;
-    toast.classList.add("show");
-    clearTimeout(showToast.timer);
-    showToast.timer = setTimeout(() => toast.classList.remove("show"), 2200);
-}
-
-function setupThemeToggle() {
-    const button = $("#themeToggle");
-    const root = document.documentElement;
-    const apply = (theme) => {
-        root.dataset.theme = theme;
-        button.innerHTML = `<i class="fa-solid ${theme === "dark" ? "fa-sun" : "fa-moon"}"></i>`;
-        button.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
-        document.querySelector('meta[name="theme-color"]').setAttribute("content", theme === "dark" ? "#1B1311" : "#FFF8E7");
-    };
-    let saved = null;
-    try { saved = localStorage.getItem("theme"); } catch (error) { /* storage unavailable */ }
-    apply(saved || "light");
-    button.addEventListener("click", () => {
-        const next = root.dataset.theme === "dark" ? "light" : "dark";
-        apply(next);
-        try { localStorage.setItem("theme", next); } catch (error) { /* storage unavailable */ }
-    });
-}
-
-function setupUtilities() {
-    $("#copyEmail").addEventListener("click", async () => {
-        try {
-            await navigator.clipboard.writeText("shreeyas010@gmail.com");
-            showToast("Email address copied");
-        } catch (error) {
-            showToast("Copy failed — email: shreeyas010@gmail.com");
-        }
-    });
-    $("#backToTop").addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
-}
-
-function updateScrollEffects() {
-    $(".site-header").classList.toggle("scrolled", window.scrollY > 20);
-    $("#backToTop").classList.toggle("show", window.scrollY > window.innerHeight * 0.8);
-    const height = document.documentElement.scrollHeight - window.innerHeight;
-    $("#scrollProgress").style.width = `${height > 0 ? (window.scrollY / height) * 100 : 0}%`;
-    const timeline = $("#timeline");
-    if (timeline) {
-        const rect = timeline.getBoundingClientRect();
-        const progress = Math.min(Math.max((window.innerHeight * 0.6 - rect.top) / rect.height, 0), 1);
-        $("#timelineFill").style.height = `${progress * 100}%`;
-    }
-}
 function setupNavigation() {
     const toggle = $(".menu-toggle");
     const menu = $("#site-menu");
@@ -290,16 +165,17 @@ function setupInteractions() {
         status.textContent = "Opening your email app with your message.";
         form.reset();
     });
-    window.addEventListener("scroll", updateScrollEffects, { passive: true });
-    window.addEventListener("resize", updateScrollEffects);
-    updateScrollEffects();
-    revealObserver = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    window.addEventListener("scroll", () => {
+        const height = document.documentElement.scrollHeight - window.innerHeight;
+        $("#scrollProgress").style.width = `${height > 0 ? (window.scrollY / height) * 100 : 0}%`;
+    }, { passive: true });
+    const revealObserver = new IntersectionObserver((entries) => entries.forEach((entry) => {
         if (entry.isIntersecting) {
             entry.target.classList.add("visible");
             revealObserver.unobserve(entry.target);
         }
-    }), { threshold: .08, rootMargin: "0px 0px -40px 0px" });
-    afterRender();
+    }), { threshold: .08 });
+    document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -311,9 +187,4 @@ document.addEventListener("DOMContentLoaded", () => {
     renderCertifications();
     setupNavigation();
     setupInteractions();
-    setupThemeToggle();
-    setupUtilities();
-    setupRotator();
-    setupCounters();
-    initialised = true;
 });

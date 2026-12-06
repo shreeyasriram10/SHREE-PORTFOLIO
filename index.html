@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Shreeya S is a Computer Science student and software developer building practical web applications and applied AI projects.">
-    <meta name="theme-color" content="#FFF8E7">
+    <meta name="description" content="Shreeya S is a Computer Science student and software developer building practical web applications and reliable digital products.">
     <meta property="og:title" content="Shreeya S | Software Developer">
     <meta property="og:description" content="Explore Shreeya's software projects, experience, technical skills, and leadership.">
     <meta property="og:type" content="website">
@@ -13,135 +12,90 @@
     <link rel="icon" href="profile.jpeg" type="image/jpeg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
-    <script>try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
 </head>
 <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
     <canvas id="bg3d" aria-hidden="true"></canvas>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
 
     <header class="site-header">
         <nav class="nav container" aria-label="Primary navigation">
             <a class="brand" href="#home" aria-label="Shreeya S home"><span>SS</span> Shreeya S</a>
-            <div class="nav-actions">
-            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme"><i class="fa-solid fa-moon"></i></button>
             <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation menu">
                 <span></span><span></span><span></span>
             </button>
-            </div>
             <div class="nav-menu" id="site-menu">
                 <a class="nav-link active" href="#home">Home</a>
                 <a class="nav-link" href="#about">About</a>
-                <a class="nav-link" href="#services">Services</a>
                 <a class="nav-link" href="#skills">Skills</a>
                 <a class="nav-link" href="#experience">Experience</a>
                 <a class="nav-link" href="#projects">Projects</a>
                 <a class="nav-link" href="#leadership">Leadership</a>
-                <a class="nav-link nav-cta" href="#contact">Contact</a>
+                <a class="nav-link" href="#certifications">Certifications</a>
+                <a class="nav-link" href="#contact">Contact</a>
             </div>
         </nav>
     </header>
 
     <main id="main-content">
-        <section class="hero" id="home">
+        <section class="hero section" id="home">
             <div class="hero-grid container">
-                <div class="hero-copy">
-                    <p class="eyebrow hero-in" style="--d:0"><span class="status-dot"></span> Computer Science · Open to internships</p>
-                    <h1 class="hero-title">
-                        <span class="hero-line hero-in" style="--d:1">Computer Science Student</span>
-                        <span class="hero-line hero-in" style="--d:2">Full-Stack Development</span>
-                        <span class="hero-line hero-in" style="--d:3">&amp; <span class="grad-text">Applied AI</span></span>
-                    </h1>
-                    <p class="hero-rotator hero-in" style="--d:4">I build <span class="rotator" id="rotator" aria-live="polite">web applications</span></p>
-                    <p class="hero-lead hero-in" style="--d:5">I’m Shreeya, a Computer Science student at SRM IST building practical web applications and applied AI projects. I focus on clear thinking, useful interfaces, and software that solves a real problem.</p>
-                    <div class="hero-actions hero-in" style="--d:6">
+                <div class="hero-copy reveal">
+                    <p class="eyebrow"><span class="status-dot"></span> Computer Science · Software development</p>
+                    <h1>Computer Science Student | Full-Stack Development &amp; Applied AI</h1>
+                    <p class="hero-lead">I’m Shreeya, a Computer Science student at SRM IST building practical web applications and applied AI projects. I focus on clear thinking, useful interfaces, and software that solves a real problem.</p>
+                    <div class="hero-actions">
                         <a class="button button-primary" href="#projects">Explore my work <i class="fa-solid fa-arrow-down"></i></a>
-                        <a class="button button-ghost" href="Shreeya updated resume for companies.pdf" download>Download resume <i class="fa-solid fa-download"></i></a>
+                        <a class="button button-ghost resume-button" href="Shreeya updated resume for companies.pdf" download>Download resume <i class="fa-solid fa-download"></i></a>
                     </div>
-                    <div class="social-links hero-in" style="--d:7" aria-label="Social links">
+                    <div class="social-links" aria-label="Social links">
                         <a href="https://github.com/shreeyasriram10" target="_blank" rel="noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
                         <a href="https://www.linkedin.com/in/shreeya010" target="_blank" rel="noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
                         <a href="mailto:shreeyas010@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
                     </div>
                 </div>
-                <div class="hero-visual" id="heroVisual" aria-hidden="true">
-                    <span class="float-chip chip-1"><i class="fa-solid fa-code"></i> Full-stack</span>
-                    <span class="float-chip chip-2"><i class="fa-solid fa-brain"></i> Applied AI</span>
-                    <span class="float-chip chip-3"><i class="fa-solid fa-trophy"></i> SIH Top 50</span>
-                    
+                <div class="hero-visual reveal">
+                    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+                    <div class="portrait-stage" id="portraitStage"><div class="portrait-frame"><img src="profile.jpeg" alt="Portrait of Shreeya S"></div></div>
+                    <div class="avatar-sticker" aria-label="Shreeya S, software developer"><span>SS</span><strong>Software developer</strong><i class="fa-solid fa-code" aria-hidden="true"></i></div>
                 </div>
             </div>
-            <a class="scroll-cue" href="#about" aria-label="Scroll to About"><span></span></a>
+            <div class="hero-grid-lines" aria-hidden="true"></div>
         </section>
 
-        <section class="glance" aria-label="At a glance">
-            <div class="container glance-grid">
-                <article class="glance-card reveal"><i class="fa-solid fa-graduation-cap"></i><div><span>Education</span><strong>B.Tech CSE · SRM IST</strong><small>Ramapuram · 2024 – 2028</small></div></article>
-                <article class="glance-card reveal"><i class="fa-solid fa-flask"></i><div><span>Currently</span><strong>Research Intern</strong><small>SRM IST, Ramapuram</small></div></article>
-                <article class="glance-card reveal"><i class="fa-brands fa-google"></i><div><span>Community</span><strong>Google Student Ambassador</strong><small>2026</small></div></article>
-                <article class="glance-card reveal"><i class="fa-solid fa-location-dot"></i><div><span>Based in</span><strong>Chennai, India</strong><small>Open to internships</small></div></article>
-            </div>
-        </section>
-
-        <section class="section" id="about">
+        <section class="section section-muted" id="about">
             <div class="container about-layout">
-                <div class="about-visual reveal">
-                    <div class="portrait-3d tilt" data-tilt="14">
-                        <div class="portrait-ring"></div>
-                        <div class="portrait-frame"><img src="profile.jpeg" alt="Portrait of Shreeya S"></div>
-                        <div class="avatar-sticker"><span>SS</span><strong>Software developer</strong><i class="fa-solid fa-code" aria-hidden="true"></i></div>
-                    </div>
-                </div>
-                <div class="about-content">
-                    <p class="eyebrow reveal">01 / About</p>
-                    <h2 class="reveal">A developer focused on <em>useful outcomes.</em></h2>
-                    <p class="large-copy reveal">I’m a B.Tech Computer Science and Engineering student at SRM Institute of Science and Technology, Ramapuram, Chennai, graduating in 2028. I turn ideas into thoughtful, usable software — from responsive web applications to data and machine-learning projects.</p>
-                    <p class="reveal">I value reliable implementation, accessible interfaces, and collaboration that improves the result. My experience spans software development, research, technical communities, and practical problem solving.</p>
-                    <div class="facts reveal">
-                        <div class="fact tilt" data-tilt="10"><strong data-count="6">0</strong><span>Internship roles</span></div>
-                        <div class="fact tilt" data-tilt="10"><strong data-count="15">0</strong><span>Projects built</span></div>
-                        <div class="fact tilt" data-tilt="10"><strong data-count="16">0</strong><span>Certifications</span></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="services">
-            <div class="container">
-                <div class="section-heading reveal"><p class="eyebrow">02 / What I do</p><h2>Three areas I <em>focus on.</em></h2><p>Where I spend most of my building time, and the kind of work I can take on.</p></div>
-                <div class="services-grid">
-                    <article class="service-card tilt reveal" data-tilt="4"><span class="service-num">01</span><i class="fa-solid fa-layer-group"></i><h3>Full-stack web apps</h3><p>Responsive front ends in React and JavaScript, backed by Node.js, Express, Flask or FastAPI REST APIs.</p><ul><li>React · Next.js</li><li>Node.js · Express</li><li>REST APIs</li></ul></article>
-                    <article class="service-card tilt reveal" data-tilt="4"><span class="service-num">02</span><i class="fa-solid fa-brain"></i><h3>Applied AI &amp; ML</h3><p>Practical machine-learning features: classification, ranking and decision support built with scikit-learn and TensorFlow.</p><ul><li>scikit-learn</li><li>TensorFlow</li><li>GenAI</li></ul></article>
-                    <article class="service-card tilt reveal" data-tilt="4"><span class="service-num">03</span><i class="fa-solid fa-chart-line"></i><h3>Dashboards &amp; data</h3><p>Clear interfaces for complex data: maps, charts and what-if views that help people make a decision.</p><ul><li>Chart.js · Recharts</li><li>Leaflet</li><li>Pandas</li></ul></article>
+                <div class="section-intro reveal"><p class="eyebrow">01 / About</p><h2>A developer focused on <em>useful outcomes.</em></h2></div>
+                <div class="about-content reveal">
+                    <p class="large-copy">I’m a B.Tech Computer Science and Engineering student at SRM Institute of Science and Technology, Ramapuram, Chennai, graduating in 2028. I turn ideas into thoughtful, usable software — from responsive web applications to data and machine-learning projects.</p>
+                    <p>I value reliable implementation, accessible interfaces, and collaboration that improves the result. My experience spans software development, research, technical communities, and practical problem solving.</p>
+                    <div class="facts"><div><strong>6</strong><span>Internship roles</span></div><div><strong>15</strong><span>Projects built</span></div></div>
                 </div>
             </div>
         </section>
 
         <section class="section" id="skills">
             <div class="container">
-                <div class="section-heading reveal"><p class="eyebrow">03 / Technical skills</p><h2>Tools I use to move from idea to <em>implementation.</em></h2><p>A practical overview of the languages, frameworks, tools, and engineering concepts I work with.</p></div>
+                <div class="section-heading reveal"><p class="eyebrow">02 / Technical skills</p><h2>Tools I use to move from idea to <em>implementation.</em></h2><p>A practical overview of the languages, frameworks, tools, and engineering concepts I work with.</p></div>
                 <div class="skill-toolbar"><label class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="skillSearch" type="search" placeholder="Search skills..." aria-label="Search skills"></label></div>
                 <div class="skills-grid" id="skillsGrid"></div>
                 <p class="empty-state" id="skillsEmpty" hidden>No skills match that search.</p>
             </div>
         </section>
 
-        <section class="section" id="experience">
+        <section class="section section-muted" id="experience">
             <div class="container">
-                <div class="section-heading reveal"><p class="eyebrow">04 / Experience</p><h2>Experience built through <em>real delivery.</em></h2><p>Selected roles across software development, research, web development, and applied machine learning. Expand an entry to read more.</p></div>
-                <div class="timeline" id="timeline">
-                    <div class="timeline-line"><span id="timelineFill"></span></div>
-                    <div class="experience-list" id="experienceList"></div>
-                </div>
+                <div class="section-heading reveal"><p class="eyebrow">03 / Experience</p><h2>Experience built through <em>real delivery.</em></h2><p>Selected roles across software development, research, web development, and applied machine learning. Expand an entry to read more.</p></div>
+                <div class="experience-list" id="experienceList"></div>
             </div>
         </section>
 
         <section class="section" id="projects">
             <div class="container">
-                <div class="section-heading reveal"><p class="eyebrow">05 / Selected projects</p><h2>Work shaped by <em>practical problems.</em></h2><p>Three highlighted projects first, then the rest — filter by area or search by name.</p></div>
+                <div class="section-heading reveal"><p class="eyebrow">04 / Selected projects</p><h2>Work shaped by <em>practical problems.</em></h2><p>Three highlighted projects first, then the rest — filter by area or search by name.</p></div>
                 <div class="project-toolbar">
                     <label class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="projectSearch" type="search" placeholder="Search projects..." aria-label="Search projects"></label>
                     <div class="filter-list" id="projectFilters" role="group" aria-label="Filter projects"></div>
@@ -151,38 +105,25 @@
             </div>
         </section>
 
-        <section class="section" id="process">
+        <section class="section section-muted" id="leadership">
             <div class="container">
-                <div class="section-heading reveal"><p class="eyebrow">06 / How I work</p><h2>A simple, <em>repeatable</em> process.</h2></div>
-                <ol class="process-list">
-                    <li class="process-step reveal"><span>01</span><h3>Understand</h3><p>Pin down who the user is, the real problem and what success looks like.</p></li>
-                    <li class="process-step reveal"><span>02</span><h3>Design</h3><p>Sketch the flow and data model before writing code, and agree on scope.</p></li>
-                    <li class="process-step reveal"><span>03</span><h3>Build</h3><p>Ship in small, tested increments with clean, readable code.</p></li>
-                    <li class="process-step reveal"><span>04</span><h3>Refine</h3><p>Gather feedback, fix what matters most, and document the result.</p></li>
-                </ol>
-            </div>
-        </section>
-
-        <section class="section" id="leadership">
-            <div class="container">
-                <div class="section-heading reveal"><p class="eyebrow">07 / Leadership &amp; recognition</p><h2>Contributing beyond the <em>code.</em></h2></div>
+                <div class="section-heading reveal"><p class="eyebrow">05 / Leadership & recognition</p><h2>Contributing beyond the <em>code.</em></h2></div>
                 <div class="leadership-grid" id="leadershipGrid"></div>
             </div>
         </section>
 
         <section class="section" id="certifications">
             <div class="container">
-                <div class="section-heading reveal"><p class="eyebrow">08 / Certifications</p><h2>Continuous learning with <em>purpose.</em></h2><p>Selected credentials and learning milestones, listed with the issuing organization where available.</p></div>
+                <div class="section-heading reveal"><p class="eyebrow">06 / Certifications</p><h2>Continuous learning with <em>purpose.</em></h2><p>Selected credentials and learning milestones, listed with the issuing organization where available.</p></div>
                 <label class="search-box certification-search"><i class="fa-solid fa-magnifying-glass"></i><input id="certSearch" type="search" placeholder="Search certifications..." aria-label="Search certifications"></label>
                 <div class="certifications-grid" id="certificationsGrid"></div>
                 <p class="empty-state" id="certsEmpty" hidden>No certifications match that search.</p>
             </div>
         </section>
 
-        <section class="section contact-section" id="contact">
+        <section class="section contact-section section-muted" id="contact">
             <div class="container contact-layout">
-                <div class="section-intro reveal"><p class="eyebrow">09 / Contact</p><h2>Have a problem worth <em>solving?</em></h2><p>For opportunities, collaborations, or a thoughtful exchange, reach out directly.</p><div class="email-row"><a class="email-link" href="mailto:shreeyas010@gmail.com">shreeyas010@gmail.com</a><button class="copy-button" id="copyEmail" type="button" aria-label="Copy email address"><i class="fa-regular fa-copy"></i> Copy</button></div>
-                    <ul class="contact-meta"><li><i class="fa-solid fa-location-dot"></i> Chennai, India</li><li><i class="fa-brands fa-linkedin-in"></i> <a href="https://www.linkedin.com/in/shreeya010" target="_blank" rel="noreferrer">linkedin.com/in/shreeya010</a></li><li><i class="fa-brands fa-github"></i> <a href="https://github.com/shreeyasriram10" target="_blank" rel="noreferrer">github.com/shreeyasriram10</a></li></ul></div>
+                <div class="section-intro reveal"><p class="eyebrow">07 / Contact</p><h2>Have a problem worth <em>solving?</em></h2><p>For opportunities, collaborations, or a thoughtful exchange, reach out directly.</p><a class="email-link" href="mailto:shreeyas010@gmail.com">shreeyas010@gmail.com <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
                 <form class="contact-card contact-form reveal" id="contactForm" novalidate>
                     <div class="contact-card-top"><span>Let’s connect</span><i class="fa-regular fa-paper-plane"></i></div>
                     <p>Share a little about your project or opportunity and I’ll get back to you.</p>
@@ -196,13 +137,10 @@
         </section>
     </main>
 
-    <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
     <footer class="footer"><div class="container"><span>© 2026 Shreeya S</span><span>Software developer · <a href="https://github.com/shreeyasriram10/SHREE-PORTFOLIO" target="_blank" rel="noreferrer">source on GitHub</a></span></div></footer>
-
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
     <script src="scene.js" defer></script>
     <script src="script.js" defer></script>
+    <script src="effects.js" defer></script>
 </body>
 </html>
