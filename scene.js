@@ -1,5 +1,5 @@
 /* 3D background: noise-displaced gradient orb, orbit rings, floating wireframes and a particle field.
-   Palette follows the site's colour system: magenta / violet / cyan (analogous cool run) + amber (complement). */
+   Palette: burgundy, mocha and mocha crème on a cosmic-latte page; kept slow and quiet. */
 (function () {
     const canvas = document.getElementById("bg3d");
     if (!canvas || !window.THREE) { document.documentElement.classList.add("no-webgl"); return; }
@@ -13,7 +13,7 @@
     }
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const PALETTE = { magenta: 0xff3d9a, violet: 0x8b5cf6, cyan: 0x22d3ee, amber: 0xffb020 };
+    const PALETTE = { burgundy: 0x7a1f35, mocha: 0xa47864, creme: 0xeadbc8, latte: 0xfff8e7 };
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
     renderer.setClearColor(0x000000, 0);
@@ -50,12 +50,12 @@
 
     const orbUniforms = {
         uTime: { value: 0 },
-        uAmp: { value: 0.32 },
+        uAmp: { value: 0.2 },
         uHover: { value: 0 },
-        uC1: { value: new THREE.Color(PALETTE.magenta) },
-        uC2: { value: new THREE.Color(PALETTE.violet) },
-        uC3: { value: new THREE.Color(PALETTE.cyan) },
-        uC4: { value: new THREE.Color(PALETTE.amber) }
+        uC1: { value: new THREE.Color(PALETTE.burgundy) },
+        uC2: { value: new THREE.Color(PALETTE.mocha) },
+        uC3: { value: new THREE.Color(PALETTE.creme) },
+        uC4: { value: new THREE.Color(PALETTE.latte) }
     };
 
     const orbMaterial = new THREE.ShaderMaterial({
@@ -65,9 +65,9 @@
         varying vec3 vNormal; varying vec3 vView; varying float vDisp; varying vec3 vPos;
         ${noise}
         void main(){
-          float n = snoise(normal * 1.15 + vec3(uTime * 0.22));
-          float n2 = snoise(normal * 3.0 - vec3(uTime * 0.35)) * 0.35;
-          float d = (n + n2) * (uAmp + uHover * 0.18);
+          float n = snoise(normal * 1.15 + vec3(uTime * 0.12));
+          float n2 = snoise(normal * 3.0 - vec3(uTime * 0.2)) * 0.35;
+          float d = (n + n2) * (uAmp + uHover * 0.1);
           vec3 pos = position + normal * d;
           vDisp = d; vPos = pos;
           vec4 mv = modelViewMatrix * vec4(pos, 1.0);
@@ -79,12 +79,13 @@
         uniform vec3 uC1; uniform vec3 uC2; uniform vec3 uC3; uniform vec3 uC4; uniform float uTime;
         varying vec3 vNormal; varying vec3 vView; varying float vDisp; varying vec3 vPos;
         void main(){
-          float t = clamp(vPos.y * 0.32 + 0.5 + vDisp * 0.9, 0.0, 1.0);
-          vec3 col = mix(uC3, uC2, smoothstep(0.0, 0.55, t));
-          col = mix(col, uC1, smoothstep(0.45, 1.0, t));
-          float fres = pow(1.0 - max(dot(vNormal, vView), 0.0), 2.4);
-          col += uC4 * smoothstep(0.22, 0.42, vDisp) * 0.55;
-          col = mix(col * 0.85, vec3(1.0, 0.92, 1.0), fres * 0.55);
+          float t = clamp(-vPos.y * 0.3 + 0.5 - vDisp * 1.2, 0.0, 1.0);
+          vec3 col = mix(uC3, uC2, smoothstep(0.05, 0.55, t));
+          col = mix(col, uC1, smoothstep(0.5, 1.0, t));
+          float light = max(dot(vNormal, normalize(vec3(-0.4, 0.7, 0.6))), 0.0);
+          col *= 0.78 + light * 0.32;
+          float fres = pow(1.0 - max(dot(vNormal, vView), 0.0), 2.6);
+          col = mix(col, uC4, fres * 0.5);
           gl_FragColor = vec4(col, 1.0);
         }`
     });
@@ -98,17 +99,17 @@
     const orb = new THREE.Mesh(new THREE.IcosahedronGeometry(1.35, 40), orbMaterial);
     orbGroup.add(orb);
 
-    const ringA = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.012, 12, 220), new THREE.MeshBasicMaterial({ color: PALETTE.amber, transparent: true, opacity: 0.85 }));
+    const ringA = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.012, 12, 220), new THREE.MeshBasicMaterial({ color: PALETTE.burgundy, transparent: true, opacity: 0.55 }));
     ringA.rotation.x = Math.PI * 0.42;
     ringA.rotation.y = 0.25;
     orbGroup.add(ringA);
 
-    const ringB = new THREE.Mesh(new THREE.TorusGeometry(2.45, 0.008, 12, 220), new THREE.MeshBasicMaterial({ color: PALETTE.cyan, transparent: true, opacity: 0.55 }));
+    const ringB = new THREE.Mesh(new THREE.TorusGeometry(2.45, 0.008, 12, 220), new THREE.MeshBasicMaterial({ color: PALETTE.mocha, transparent: true, opacity: 0.4 }));
     ringB.rotation.x = Math.PI * 0.6;
     ringB.rotation.y = -0.5;
     orbGroup.add(ringB);
 
-    const satellites = [PALETTE.magenta, PALETTE.cyan, PALETTE.amber].map((color, index) => {
+    const satellites = [PALETTE.burgundy, PALETTE.mocha].map((color, index) => {
         const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.075 + index * 0.02, 20, 20), new THREE.MeshBasicMaterial({ color }));
         orbGroup.add(mesh);
         return { mesh, radius: 2.05 + index * 0.22, speed: 0.55 - index * 0.12, offset: index * 2.1, tilt: 0.35 + index * 0.3 };
@@ -116,28 +117,28 @@
 
     /* ---------- Floating wireframes ---------- */
     const shapeDefs = [
-        [new THREE.OctahedronGeometry(0.55, 0), PALETTE.cyan, [-7.6, 2.4, -6]],
-        [new THREE.TorusKnotGeometry(0.42, 0.13, 90, 10), PALETTE.magenta, [7.6, -3.2, -6]],
-        [new THREE.IcosahedronGeometry(0.6, 0), PALETTE.amber, [-7.6, -5.5, -6]],
-        [new THREE.TetrahedronGeometry(0.6, 0), PALETTE.violet, [7.6, -8.5, -6]],
-        [new THREE.DodecahedronGeometry(0.55, 0), PALETTE.cyan, [-7.6, -11.0, -6]],
-        [new THREE.TorusGeometry(0.5, 0.16, 12, 40), PALETTE.amber, [7.6, -13.5, -6]],
-        [new THREE.OctahedronGeometry(0.5, 0), PALETTE.magenta, [-7.6, -16.5, -6]],
-        [new THREE.IcosahedronGeometry(0.55, 0), PALETTE.violet, [7.6, -19.5, -6]]
+        [new THREE.OctahedronGeometry(0.55, 0), PALETTE.mocha, [-8.6, 2.4, -6]],
+        [new THREE.TorusKnotGeometry(0.42, 0.13, 90, 10), PALETTE.burgundy, [8.6, -3.2, -6]],
+        [new THREE.IcosahedronGeometry(0.6, 0), PALETTE.mocha, [-8.6, -5.5, -6]],
+        [new THREE.TetrahedronGeometry(0.6, 0), PALETTE.burgundy, [8.6, -8.5, -6]],
+        [new THREE.DodecahedronGeometry(0.55, 0), PALETTE.mocha, [-8.6, -11.0, -6]],
+        [new THREE.TorusGeometry(0.5, 0.16, 12, 40), PALETTE.mocha, [8.6, -13.5, -6]],
+        [new THREE.OctahedronGeometry(0.5, 0), PALETTE.burgundy, [-8.6, -16.5, -6]],
+        [new THREE.IcosahedronGeometry(0.55, 0), PALETTE.burgundy, [8.6, -19.5, -6]]
     ];
     const shapes = shapeDefs.map(([geometry, color, position], index) => {
-        const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color, wireframe: true, transparent: true, opacity: 0.32 }));
+        const mesh = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({ color, wireframe: true, transparent: true, opacity: 0.16 }));
         mesh.position.set(...position);
         world.add(mesh);
         return { mesh, baseX: position[0], baseY: position[1], spin: 0.2 + (index % 3) * 0.12, phase: index * 1.3 };
     });
 
     /* ---------- Particles ---------- */
-    const COUNT = window.innerWidth < 700 ? 900 : 1800;
+    const COUNT = window.innerWidth < 700 ? 220 : 450;
     const positions = new Float32Array(COUNT * 3);
     const colors = new Float32Array(COUNT * 3);
-    const palette = [PALETTE.magenta, PALETTE.violet, PALETTE.cyan, PALETTE.amber].map((hex) => new THREE.Color(hex));
-    const weights = [0.32, 0.3, 0.28, 0.1]; // 60-30-10-ish distribution, amber as the sparing accent
+    const palette = [PALETTE.mocha, PALETTE.burgundy, PALETTE.mocha, PALETTE.burgundy].map((hex) => new THREE.Color(hex));
+    const weights = [0.5, 0.2, 0.2, 0.1];
     for (let i = 0; i < COUNT; i++) {
         positions[i * 3] = (Math.random() - 0.5) * 22;
         positions[i * 3 + 1] = 4 - Math.random() * 30;
@@ -151,7 +152,7 @@
     particleGeometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     particleGeometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
     const particles = new THREE.Points(particleGeometry, new THREE.PointsMaterial({
-        size: 0.05, vertexColors: true, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true
+        size: 0.045, vertexColors: true, transparent: true, opacity: 0.45, depthWrite: false, sizeAttenuation: true
     }));
     world.add(particles);
 
@@ -189,7 +190,7 @@
 
     let hoverTarget = 0;
     document.addEventListener("pointerover", (event) => {
-        hoverTarget = event.target.closest(".button, .project-card, .float-chip") ? 1 : 0;
+        hoverTarget = event.target.closest(".button-primary, .float-chip") ? 1 : 0;
     });
 
     window.addEventListener("resize", () => { resize(); if (reduceMotion) render(0); });
@@ -216,7 +217,7 @@
         const target = orbTargetFromLayout();
         orbGroup.position.x += (target.x - orbGroup.position.x) * 0.12;
         orbGroup.position.y = target.y;
-        orb.rotation.y = time * 0.12 + pointer.x * 0.6;
+        orb.rotation.y = time * 0.08 + pointer.x * 0.4;
         orb.rotation.x = pointer.y * 0.4;
         ringA.rotation.z = time * 0.25;
         ringB.rotation.z = -time * 0.18;

@@ -72,10 +72,6 @@ const certifications = [
 
 const iconForCategory = { "AI / ML": "fa-brain", "Full-stack": "fa-code", "Web applications": "fa-window-maximize", "Data analysis": "fa-chart-column", "Social impact": "fa-hand-holding-heart", Other: "fa-folder-open" };
 
-/* Colour system: one accent per category, drawn from the site palette */
-const ACCENTS = ["#ff3d9a", "#8b5cf6", "#22d3ee", "#ffb020"];
-const accentForCategory = { "AI / ML": "#ff3d9a", "Full-stack": "#22d3ee", "Web applications": "#8b5cf6", "Social impact": "#ffb020", "Data analysis": "#7dd3fc", Other: "#c4b5fd" };
-const accent = (index) => ACCENTS[index % ACCENTS.length];
 const $ = (selector) => document.querySelector(selector);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -86,13 +82,13 @@ const stagger = (index) => `--stagger:${Math.min(index, 8) * 0.07}s`;
 function renderSkills(query = "") {
     const normalized = query.toLowerCase().trim();
     const filtered = skillGroups.filter(([, , skills]) => skills.some((skill) => skill.toLowerCase().includes(normalized)));
-    $("#skillsGrid").innerHTML = filtered.map(([name, icon, skills], index) => `<article class="skill-category tilt ${revealClass()}" data-tilt="8" style="--accent:${accent(skillGroups.findIndex((g) => g[0] === name))};${stagger(index)}"><h3><span>${name}</span><i class="fa-solid ${icon}" aria-hidden="true"></i></h3><div class="skill-tags">${skills.filter((skill) => skill.toLowerCase().includes(normalized)).map((skill) => `<span class="skill-tag">${skill}</span>`).join("")}</div></article>`).join("");
+    $("#skillsGrid").innerHTML = filtered.map(([name, icon, skills], index) => `<article class="skill-category tilt ${revealClass()}" data-tilt="4" style="${stagger(index)}"><h3><span>${name}</span><i class="fa-solid ${icon}" aria-hidden="true"></i></h3><div class="skill-tags">${skills.filter((skill) => skill.toLowerCase().includes(normalized)).map((skill) => `<span class="skill-tag">${skill}</span>`).join("")}</div></article>`).join("");
     $("#skillsEmpty").hidden = filtered.length > 0;
     afterRender();
 }
 
 function renderExperience() {
-    $("#experienceList").innerHTML = experiences.map((item, index) => `<article class="experience-item reveal" style="--accent:${accent(index)};${stagger(index)}"><div class="experience-date">${item.date}</div><div class="experience-card tilt" data-tilt="5"><h3>${item.role}</h3><p class="experience-meta">${item.org} · ${item.mode}</p><details><summary>View contributions</summary><ul>${item.bullets.map((bullet) => `<li>${bullet}</li>`).join("")}</ul></details></div></article>`).join("");
+    $("#experienceList").innerHTML = experiences.map((item, index) => `<article class="experience-item reveal" style="${stagger(index)}"><div class="experience-date">${item.date}</div><div class="experience-card tilt" data-tilt="3"><h3>${item.role}</h3><p class="experience-meta">${item.org} · ${item.mode}</p><details><summary>View contributions</summary><ul>${item.bullets.map((bullet) => `<li>${bullet}</li>`).join("")}</ul></details></div></article>`).join("");
 }
 
 function renderProjects() {
@@ -105,8 +101,7 @@ function renderProjects() {
     });
     $("#projectsGrid").innerHTML = visible.map((project, index) => {
         const links = project.repo ? `<a href="${githubBase}${project.repo}" target="_blank" rel="noreferrer">GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : "";
-        const color = accentForCategory[project.category] || accentForCategory.Other;
-        return `<article class="project-card tilt ${Number(project.number) <= 3 ? "project-highlight" : ""} ${revealClass()}" data-tilt="9" style="--accent:${color};${stagger(index)}"><span class="orb-dot" aria-hidden="true"></span><div class="project-top"><span class="project-number">${project.number} / 15</span><i class="project-icon fa-solid ${iconForCategory[project.category] || iconForCategory.Other}" aria-hidden="true"></i></div><p class="project-category">${project.category}</p><h3>${project.name}</h3><p class="project-problem"><strong>Problem:</strong> ${project.problem}</p><p><strong>Contribution:</strong> ${project.contribution}</p><div class="project-tags">${project.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}</div>${project.evidence ? `<p class="project-evidence"><i class="fa-solid fa-circle-check"></i> ${project.evidence}</p>` : ""}${links ? `<div class="project-links">${links}</div>` : `<p class="unverified">Links not published</p>`}</article>`;
+        return `<article class="project-card tilt ${Number(project.number) <= 3 ? "project-highlight" : ""} ${revealClass()}" data-tilt="4" style="${stagger(index)}"><div class="project-top"><span class="project-number">${project.number} / 15</span><i class="project-icon fa-solid ${iconForCategory[project.category] || iconForCategory.Other}" aria-hidden="true"></i></div><p class="project-category">${project.category}</p><h3>${project.name}</h3><p class="project-problem"><strong>Problem:</strong> ${project.problem}</p><p><strong>Contribution:</strong> ${project.contribution}</p><div class="project-tags">${project.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}</div>${project.evidence ? `<p class="project-evidence"><i class="fa-solid fa-circle-check"></i> ${project.evidence}</p>` : ""}${links ? `<div class="project-links">${links}</div>` : `<p class="unverified">Links not published</p>`}</article>`;
     }).join("");
     $("#projectsEmpty").hidden = visible.length > 0;
     afterRender();
@@ -125,21 +120,14 @@ function renderFilters() {
 }
 
 function renderLeadership() {
-    $("#leadershipGrid").innerHTML = leadership.map(([title, meta, description, icon], index) => `<article class="leadership-card tilt reveal" data-tilt="8" style="--accent:${accent(index)};${stagger(index)}"><i class="${icon === "fa-google" ? "fa-brands" : "fa-solid"} ${icon}" aria-hidden="true"></i><h3>${title}</h3><p class="experience-meta">${meta}</p><p>${description}</p></article>`).join("");
+    $("#leadershipGrid").innerHTML = leadership.map(([title, meta, description, icon], index) => `<article class="leadership-card tilt reveal" data-tilt="4" style="${stagger(index)}"><i class="${icon === "fa-google" ? "fa-brands" : "fa-solid"} ${icon}" aria-hidden="true"></i><h3>${title}</h3><p class="experience-meta">${meta}</p><p>${description}</p></article>`).join("");
 }
 
 function renderCertifications(query = "") {
-    const issuers = [...new Set(certifications.map(([, issuer]) => issuer))];
     const filtered = certifications.filter(([name, issuer]) => `${name} ${issuer}`.toLowerCase().includes(query.toLowerCase().trim()));
-    $("#certificationsGrid").innerHTML = filtered.map(([name, issuer], index) => `<article class="cert-card ${revealClass()}" style="--accent:${accent(issuers.indexOf(issuer))};${stagger(index)}"><span class="cert-badge"><i class="fa-solid fa-award" aria-hidden="true"></i></span><div><h3>${name}</h3><p>${issuer}</p></div></article>`).join("");
+    $("#certificationsGrid").innerHTML = filtered.map(([name, issuer], index) => `<article class="cert-card ${revealClass()}" style="${stagger(index)}"><span class="cert-badge"><i class="fa-solid fa-award" aria-hidden="true"></i></span><div><h3>${name}</h3><p>${issuer}</p></div></article>`).join("");
     $("#certsEmpty").hidden = filtered.length > 0;
     afterRender();
-}
-
-function renderMarquee() {
-    const words = ["Python", "React", "Node.js", "Machine learning", "Three.js", "FastAPI", "TensorFlow", "Java", "SQL", "OpenCV", "Next.js", "GenAI"];
-    const run = words.map((word) => `<span>${word}</span>`).join("");
-    $("#marqueeTrack").innerHTML = run + run;
 }
 
 /* ---------- Motion helpers ---------- */
@@ -171,32 +159,6 @@ function bindTilt() {
             card.style.setProperty("--ry", "0deg");
         });
     });
-}
-
-function setupMagnetic() {
-    if (!finePointer || reduceMotion) return;
-    document.querySelectorAll(".magnetic").forEach((element) => {
-        element.addEventListener("pointermove", (event) => {
-            const rect = element.getBoundingClientRect();
-            const x = event.clientX - rect.left - rect.width / 2;
-            const y = event.clientY - rect.top - rect.height / 2;
-            element.style.transform = `translate(${x * 0.25}px, ${y * 0.35}px)`;
-        });
-        element.addEventListener("pointerleave", () => { element.style.transform = ""; });
-    });
-}
-
-function setupCursorGlow() {
-    const glow = $(".cursor-glow");
-    if (!glow || !finePointer || reduceMotion) return;
-    let x = innerWidth / 2, y = innerHeight / 2, gx = x, gy = y;
-    window.addEventListener("pointermove", (event) => { x = event.clientX; y = event.clientY; }, { passive: true });
-    (function follow() {
-        gx += (x - gx) * 0.12;
-        gy += (y - gy) * 0.12;
-        glow.style.transform = `translate(${gx}px, ${gy}px)`;
-        requestAnimationFrame(follow);
-    })();
 }
 
 function setupRotator() {
@@ -234,7 +196,48 @@ function setupCounters() {
     counters.forEach((counter) => observer.observe(counter));
 }
 
+function showToast(message) {
+    const toast = $("#toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(showToast.timer);
+    showToast.timer = setTimeout(() => toast.classList.remove("show"), 2200);
+}
+
+function setupThemeToggle() {
+    const button = $("#themeToggle");
+    const root = document.documentElement;
+    const apply = (theme) => {
+        root.dataset.theme = theme;
+        button.innerHTML = `<i class="fa-solid ${theme === "dark" ? "fa-sun" : "fa-moon"}"></i>`;
+        button.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", theme === "dark" ? "#1B1311" : "#FFF8E7");
+    };
+    let saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (error) { /* storage unavailable */ }
+    apply(saved || "light");
+    button.addEventListener("click", () => {
+        const next = root.dataset.theme === "dark" ? "light" : "dark";
+        apply(next);
+        try { localStorage.setItem("theme", next); } catch (error) { /* storage unavailable */ }
+    });
+}
+
+function setupUtilities() {
+    $("#copyEmail").addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText("shreeyas010@gmail.com");
+            showToast("Email address copied");
+        } catch (error) {
+            showToast("Copy failed — email: shreeyas010@gmail.com");
+        }
+    });
+    $("#backToTop").addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
+}
+
 function updateScrollEffects() {
+    $(".site-header").classList.toggle("scrolled", window.scrollY > 20);
+    $("#backToTop").classList.toggle("show", window.scrollY > window.innerHeight * 0.8);
     const height = document.documentElement.scrollHeight - window.innerHeight;
     $("#scrollProgress").style.width = `${height > 0 ? (window.scrollY / height) * 100 : 0}%`;
     const timeline = $("#timeline");
@@ -300,7 +303,6 @@ function setupInteractions() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    renderMarquee();
     renderSkills();
     renderExperience();
     renderFilters();
@@ -309,8 +311,8 @@ document.addEventListener("DOMContentLoaded", () => {
     renderCertifications();
     setupNavigation();
     setupInteractions();
-    setupMagnetic();
-    setupCursorGlow();
+    setupThemeToggle();
+    setupUtilities();
     setupRotator();
     setupCounters();
     initialised = true;
