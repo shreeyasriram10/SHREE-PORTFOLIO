@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="Shreeya S is a Computer Science student and software developer building practical web applications and reliable digital products.">
+    <meta name="theme-color" content="#1d1215">
     <meta property="og:title" content="Shreeya S | Software Developer">
     <meta property="og:description" content="Explore Shreeya's software projects, experience, technical skills, and leadership.">
     <meta property="og:type" content="website">
@@ -12,131 +13,43 @@
     <link rel="icon" href="profile.jpeg" type="image/jpeg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+    <a class="skip-link" href="#book">Skip to content</a>
 
-    <header class="site-header">
-        <nav class="nav container" aria-label="Primary navigation">
-            <a class="brand" href="#home" aria-label="Shreeya S home"><span>SS</span> Shreeya S</a>
-            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation menu">
-                <span></span><span></span><span></span>
-            </button>
-            <div class="nav-menu" id="site-menu">
-                <a class="nav-link active" href="#home">Home</a>
-                <a class="nav-link" href="#about">About</a>
-                <a class="nav-link" href="#skills">Skills</a>
-                <a class="nav-link" href="#experience">Experience</a>
-                <a class="nav-link" href="#projects">Projects</a>
-                <a class="nav-link" href="#leadership">Leadership</a>
-                <a class="nav-link" href="#certifications">Certifications</a>
-                <a class="nav-link" href="#contact">Contact</a>
-            </div>
-        </nav>
+    <header class="topbar">
+        <a class="brand" href="#home" data-goto="home" aria-label="Shreeya S home"><span>SS</span> Shreeya S</a>
+        <div class="topbar-actions">
+            <button class="top-link" type="button" data-goto="contents"><i class="fa-solid fa-list-ul" aria-hidden="true"></i><span>Contents</span></button>
+            <a class="top-link top-resume" href="Shreeya updated resume for companies.pdf" download><i class="fa-solid fa-download" aria-hidden="true"></i><span>Download resume</span></a>
+        </div>
     </header>
 
     <main id="main-content">
-        <section class="hero section" id="home">
-            <div class="hero-grid container">
-                <div class="hero-copy reveal">
-                    <p class="eyebrow"><span class="status-dot"></span> Computer Science · Software development</p>
-                    <h1>Computer Science Student | Full-Stack Development &amp; Applied AI</h1>
-                    <p class="hero-lead">I’m Shreeya, a Computer Science student at SRM IST building practical web applications and applied AI projects. I focus on clear thinking, useful interfaces, and software that solves a real problem.</p>
-                    <div class="hero-actions">
-                        <a class="button button-primary" href="#projects">Explore my work <i class="fa-solid fa-arrow-down"></i></a>
-                        <a class="button button-ghost resume-button" href="Shreeya updated resume for companies.pdf" download>Download resume <i class="fa-solid fa-download"></i></a>
-                    </div>
-                    <div class="social-links" aria-label="Social links">
-                        <a href="https://github.com/shreeyasriram10" target="_blank" rel="noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/shreeya010" target="_blank" rel="noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                        <a href="mailto:shreeyas010@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
-                    </div>
-                </div>
-                <div class="hero-visual reveal">
-                    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-                    <div class="portrait-frame"><img src="profile.jpeg" alt="Portrait of Shreeya S"></div>
-                    <div class="avatar-sticker" aria-label="Shreeya S, software developer"><span>SS</span><strong>Software developer</strong><i class="fa-solid fa-code" aria-hidden="true"></i></div>
-                </div>
-            </div>
-            <div class="hero-grid-lines" aria-hidden="true"></div>
-        </section>
+        <nav class="bookmarks" id="bookmarks" aria-label="Primary navigation"></nav>
 
-        <section class="section section-muted" id="about">
-            <div class="container about-layout">
-                <div class="section-intro reveal"><p class="eyebrow">01 / About</p><h2>A developer focused on <em>useful outcomes.</em></h2></div>
-                <div class="about-content reveal">
-                    <p class="large-copy">I’m a B.Tech Computer Science and Engineering student at SRM Institute of Science and Technology, Ramapuram, Chennai, graduating in 2028. I turn ideas into thoughtful, usable software — from responsive web applications to data and machine-learning projects.</p>
-                    <p>I value reliable implementation, accessible interfaces, and collaboration that improves the result. My experience spans software development, research, technical communities, and practical problem solving.</p>
-                    <div class="facts"><div><strong>6</strong><span>Internship roles</span></div><div><strong>15</strong><span>Projects built</span></div></div>
-                </div>
+        <div class="stage" id="stage">
+            <div class="book-wrap" id="bookWrap">
+                <div class="book" id="book" role="region" aria-roledescription="book" aria-label="Shreeya S portfolio"></div>
             </div>
-        </section>
+        </div>
 
-        <section class="section" id="skills">
-            <div class="container">
-                <div class="section-heading reveal"><p class="eyebrow">02 / Technical skills</p><h2>Tools I use to move from idea to <em>implementation.</em></h2><p>A practical overview of the languages, frameworks, tools, and engineering concepts I work with.</p></div>
-                <div class="skill-toolbar"><label class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="skillSearch" type="search" placeholder="Search skills..." aria-label="Search skills"></label></div>
-                <div class="skills-grid" id="skillsGrid"></div>
-                <p class="empty-state" id="skillsEmpty" hidden>No skills match that search.</p>
+        <div class="controls" aria-label="Page navigation">
+            <button class="nav-btn" id="prevBtn" type="button" aria-label="Previous page"><i class="fa-solid fa-arrow-left"></i></button>
+            <div class="reader">
+                <span class="reader-section" id="readerSection">Cover</span>
+                <div class="reader-bar"><span id="readerProgress"></span></div>
+                <span class="reader-count" id="readerCount" aria-live="polite"></span>
             </div>
-        </section>
-
-        <section class="section section-muted" id="experience">
-            <div class="container">
-                <div class="section-heading reveal"><p class="eyebrow">03 / Experience</p><h2>Experience built through <em>real delivery.</em></h2><p>Selected roles across software development, research, web development, and applied machine learning. Expand an entry to read more.</p></div>
-                <div class="experience-list" id="experienceList"></div>
-            </div>
-        </section>
-
-        <section class="section" id="projects">
-            <div class="container">
-                <div class="section-heading reveal"><p class="eyebrow">04 / Selected projects</p><h2>Work shaped by <em>practical problems.</em></h2><p>Three highlighted projects first, then the rest — filter by area or search by name.</p></div>
-                <div class="project-toolbar">
-                    <label class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="projectSearch" type="search" placeholder="Search projects..." aria-label="Search projects"></label>
-                    <div class="filter-list" id="projectFilters" role="group" aria-label="Filter projects"></div>
-                </div>
-                <div class="projects-grid" id="projectsGrid"></div>
-                <p class="empty-state" id="projectsEmpty" hidden>No projects match those filters.</p>
-            </div>
-        </section>
-
-        <section class="section section-muted" id="leadership">
-            <div class="container">
-                <div class="section-heading reveal"><p class="eyebrow">05 / Leadership & recognition</p><h2>Contributing beyond the <em>code.</em></h2></div>
-                <div class="leadership-grid" id="leadershipGrid"></div>
-            </div>
-        </section>
-
-        <section class="section" id="certifications">
-            <div class="container">
-                <div class="section-heading reveal"><p class="eyebrow">06 / Certifications</p><h2>Continuous learning with <em>purpose.</em></h2><p>Selected credentials and learning milestones, listed with the issuing organization where available.</p></div>
-                <label class="search-box certification-search"><i class="fa-solid fa-magnifying-glass"></i><input id="certSearch" type="search" placeholder="Search certifications..." aria-label="Search certifications"></label>
-                <div class="certifications-grid" id="certificationsGrid"></div>
-                <p class="empty-state" id="certsEmpty" hidden>No certifications match that search.</p>
-            </div>
-        </section>
-
-        <section class="section contact-section section-muted" id="contact">
-            <div class="container contact-layout">
-                <div class="section-intro reveal"><p class="eyebrow">07 / Contact</p><h2>Have a problem worth <em>solving?</em></h2><p>For opportunities, collaborations, or a thoughtful exchange, reach out directly.</p><a class="email-link" href="mailto:shreeyas010@gmail.com">shreeyas010@gmail.com <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
-                <form class="contact-card contact-form reveal" id="contactForm" novalidate>
-                    <div class="contact-card-top"><span>Let’s connect</span><i class="fa-regular fa-paper-plane"></i></div>
-                    <p>Share a little about your project or opportunity and I’ll get back to you.</p>
-                    <div class="form-field"><label for="contactName">Your name</label><input id="contactName" name="name" type="text" autocomplete="name" placeholder="Your name" required></div>
-                    <div class="form-field"><label for="contactEmail">Your email</label><input id="contactEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
-                    <div class="form-field"><label for="contactMessage">Your message</label><textarea id="contactMessage" name="message" rows="4" placeholder="Tell me what you’re working on..." required></textarea></div>
-                    <button class="button button-primary" type="submit">Send email <i class="fa-regular fa-envelope"></i></button>
-                    <span class="copy-status" id="contactStatus" role="status" aria-live="polite"></span>
-                </form>
-            </div>
-        </section>
+            <button class="nav-btn" id="nextBtn" type="button" aria-label="Next page"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <p class="hint" id="hint"><kbd>←</kbd> <kbd>→</kbd> to turn pages · click a page corner · swipe on touch</p>
     </main>
 
-    <footer class="footer"><div class="container"><span>© 2026 Shreeya S</span><span>Software developer · <a href="https://github.com/shreeyasriram10/SHREE-PORTFOLIO" target="_blank" rel="noreferrer">source on GitHub</a></span></div></footer>
+    <noscript><p class="noscript">This portfolio is an interactive book and needs JavaScript. You can reach Shreeya at <a href="mailto:shreeyas010@gmail.com">shreeyas010@gmail.com</a>.</p></noscript>
     <script src="script.js"></script>
 </body>
 </html>

@@ -70,121 +70,574 @@ const certifications = [
     ["Goldman Sachs software engineering simulation", "Forage"]
 ];
 
+
+/* ==========================================================================
+   Book engine
+   Content above is unchanged from the original site. Everything below lays
+   that content out as pages of a 3D hardcover book.
+   ========================================================================== */
 const iconForCategory = { "AI / ML": "fa-brain", "Full-stack": "fa-code", "Web applications": "fa-window-maximize", "Data analysis": "fa-chart-column", "Social impact": "fa-hand-holding-heart", Other: "fa-folder-open" };
-const $ = (selector) => document.querySelector(selector);
+const SECTION_LABELS = { home: "Home", contents: "Contents", about: "About", skills: "Skills", experience: "Experience", projects: "Projects", leadership: "Leadership", certifications: "Certifications", contact: "Contact", end: "Shreeya S" };
+const BOOKMARKS = ["home", "about", "skills", "experience", "projects", "leadership", "certifications", "contact"];
+const RESUME = "Shreeya updated resume for companies.pdf";
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const esc = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const PROJECTS_PER_PAGE = 2;
 
-function renderSkills(query = "") {
-    const normalized = query.toLowerCase().trim();
-    const filtered = skillGroups.filter(([, , skills]) => skills.some((skill) => skill.toLowerCase().includes(normalized)));
-    $("#skillsGrid").innerHTML = filtered.map(([name, icon, skills]) => `<article class="skill-category reveal visible"><h3><span>${name}</span><i class="fa-solid ${icon}" aria-hidden="true"></i></h3><div class="skill-tags">${skills.filter((skill) => skill.toLowerCase().includes(normalized)).map((skill) => `<span class="skill-tag">${skill}</span>`).join("")}</div></article>`).join("");
-    $("#skillsEmpty").hidden = filtered.length > 0;
+const state = { mode: null, flipped: 0, page: 0, skillQ: "", projQ: "", projFilter: "All", certQ: "", busy: 0 };
+let pages = [];
+let sectionStart = {};
+
+/* ---------- Page templates ---------- */
+const socialLinks = `<div class="social-links" aria-label="Social links">
+    <a href="https://github.com/shreeyasriram10" target="_blank" rel="noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+    <a href="https://www.linkedin.com/in/shreeya010" target="_blank" rel="noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    <a href="mailto:shreeyas010@gmail.com" aria-label="Email"><i class="fa-regular fa-envelope"></i></a>
+</div>`;
+
+const heading = (eyebrow, title, intro) => `<header class="page-head">
+    <p class="eyebrow">${eyebrow}</p>
+    <h2>${title}</h2>
+    ${intro ? `<p class="page-intro">${intro}</p>` : ""}
+    <span class="rule" aria-hidden="true"></span>
+</header>`;
+
+function coverHTML() {
+    return `<div class="cover">
+        <div class="cover-frame">
+            <span class="corner-orn tl"></span><span class="corner-orn tr"></span><span class="corner-orn bl"></span><span class="corner-orn br"></span>
+            <div class="monogram"><span>SS</span></div>
+            <p class="cover-kicker">Portfolio · 2026</p>
+            <h1 class="cover-title">Shreeya S</h1>
+            <span class="cover-divider" aria-hidden="true"></span>
+            <p class="cover-sub">Computer Science Student | Full-Stack Development &amp; Applied AI</p>
+            <button class="cover-open" type="button" data-goto="home">Open the book <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+    </div>`;
 }
 
-function renderExperience() {
-    $("#experienceList").innerHTML = experiences.map((item) => `<article class="experience-item reveal visible"><div class="experience-date">${item.date}</div><div class="experience-card"><h3>${item.role}</h3><p class="experience-meta">${item.org} · ${item.mode}</p><details><summary>View contributions</summary><ul>${item.bullets.map((bullet) => `<li>${bullet}</li>`).join("")}</ul></details></div></article>`).join("");
+function backCoverHTML() {
+    return `<div class="cover cover-back">
+        <div class="cover-frame">
+            <div class="monogram small"><span>SS</span></div>
+            <p class="cover-kicker">Have a problem worth solving?</p>
+            <a class="back-email" href="mailto:shreeyas010@gmail.com">shreeyas010@gmail.com</a>
+            ${socialLinks}
+            <button class="cover-open ghost" type="button" data-goto="home"><i class="fa-solid fa-rotate-left"></i> Back to the start</button>
+        </div>
+    </div>`;
 }
 
-function renderProjects() {
-    const query = $("#projectSearch").value.toLowerCase().trim();
-    const active = document.querySelector(".filter-button.active")?.dataset.filter || "All";
-    const visible = projects.filter((project) => {
-        const matchesFilter = active === "All" || project.category === active;
-        const searchable = [project.name, project.category, project.problem, project.contribution, ...project.tags].join(" ").toLowerCase();
-        return matchesFilter && searchable.includes(query);
-    });
-    $("#projectsGrid").innerHTML = visible.map((project) => {
-        const repoLink = project.repo ? `<a href="${githubBase}${project.repo}" target="_blank" rel="noreferrer">GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : "";
-        const links = repoLink;
-        return `<article class="project-card ${Number(project.number) <= 3 ? "project-highlight" : ""} reveal visible"><div class="project-top"><span class="project-number">${project.number} / 15</span><i class="project-icon fa-solid ${iconForCategory[project.category] || iconForCategory.Other}" aria-hidden="true"></i></div><p class="project-category">${project.category}</p><h3>${project.name}</h3><p class="project-problem"><strong>Problem:</strong> ${project.problem}</p><p><strong>Contribution:</strong> ${project.contribution}</p><div class="project-tags">${project.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}</div>${project.evidence ? `<p class="project-evidence"><i class="fa-solid fa-circle-check"></i> ${project.evidence}</p>` : ""}${links ? `<div class="project-links">${links}</div>` : `<p class="unverified">Links not published</p>`}</article>`;
-    }).join("");
-    $("#projectsEmpty").hidden = visible.length > 0;
+function portraitHTML() {
+    return `<div class="endpaper-art">
+        <figure class="portrait">
+            <div class="portrait-frame"><img src="profile.jpeg" alt="Portrait of Shreeya S"></div>
+            <div class="avatar-sticker" aria-label="Shreeya S, software developer"><span>SS</span><strong>Software developer</strong><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+        </figure>
+    </div>`;
 }
 
-function renderFilters() {
+function homeHTML() {
+    return `<div class="hero">
+        <p class="eyebrow"><span class="status-dot"></span> Computer Science · Software development</p>
+        <h1 class="hero-title">Computer Science Student | Full-Stack Development &amp; Applied AI</h1>
+        <p class="hero-lead">I’m Shreeya, a Computer Science student at SRM IST building practical web applications and applied AI projects. I focus on clear thinking, useful interfaces, and software that solves a real problem.</p>
+        <div class="hero-actions">
+            <button class="button button-primary" type="button" data-goto="projects">Explore my work <i class="fa-solid fa-arrow-down"></i></button>
+            <a class="button button-ghost" href="${RESUME}" download>Download resume <i class="fa-solid fa-download"></i></a>
+        </div>
+        ${socialLinks}
+    </div>`;
+}
+
+function contentsHTML() {
+    const rows = [["01", "About", "about"], ["02", "Technical skills", "skills"], ["03", "Experience", "experience"], ["04", "Selected projects", "projects"], ["05", "Leadership & recognition", "leadership"], ["06", "Certifications", "certifications"], ["07", "Contact", "contact"]];
+    return `<header class="page-head"><p class="eyebrow">Shreeya S · Software developer</p><h2>Contents</h2><span class="rule" aria-hidden="true"></span></header>
+    <ol class="toc">${rows.map(([num, label, id]) => `<li><button type="button" data-goto="${id}"><span class="toc-num">${num}</span><span class="toc-label">${esc(label)}</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-page">${sectionStart[id]}</span></button></li>`).join("")}</ol>`;
+}
+
+function aboutHTML() {
+    return `${heading("01 / About", "A developer focused on <em>useful outcomes.</em>")}
+    <p class="large-copy dropcap">I’m a B.Tech Computer Science and Engineering student at SRM Institute of Science and Technology, Ramapuram, Chennai, graduating in 2028. I turn ideas into thoughtful, usable software — from responsive web applications to data and machine-learning projects.</p>
+    <p>I value reliable implementation, accessible interfaces, and collaboration that improves the result. My experience spans software development, research, technical communities, and practical problem solving.</p>
+    <div class="facts"><div><strong data-count="6">6</strong><span>Internship roles</span></div><div><strong data-count="15">15</strong><span>Projects built</span></div></div>`;
+}
+
+const skillCard = ([name, icon, skills]) => `<article class="skill-category" data-skills="${esc(skills.join("|").toLowerCase())}"><h3><span>${esc(name)}</span><i class="fa-solid ${icon}" aria-hidden="true"></i></h3><div class="skill-tags">${skills.map((skill) => `<span class="skill-tag" data-skill="${esc(skill.toLowerCase())}">${esc(skill)}</span>`).join("")}</div></article>`;
+
+function skillsHTML(from, to, first) {
+    const top = first ? `${heading("02 / Technical skills", "Tools I use to move from idea to <em>implementation.</em>", "A practical overview of the languages, frameworks, tools, and engineering concepts I work with.")}
+        <label class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input class="js-skill-search" type="search" placeholder="Search skills..." aria-label="Search skills"></label>
+        <p class="empty-state js-skills-empty" hidden>No skills match that search.</p>` : "";
+    return `${top}<div class="skills-grid">${skillGroups.slice(from, to).map(skillCard).join("")}</div>`;
+}
+
+function experienceHTML(from, to, first) {
+    const top = first ? heading("03 / Experience", "Experience built through <em>real delivery.</em>", "Selected roles across software development, research, web development, and applied machine learning. Expand an entry to read more.") : "";
+    return `${top}<div class="experience-list">${experiences.slice(from, to).map((item) => `<article class="experience-item"><div class="experience-date">${esc(item.date)}</div><div class="experience-card"><h3>${esc(item.role)}</h3><p class="experience-meta">${esc(item.org)} · ${esc(item.mode)}</p><details><summary>View contributions</summary><ul>${item.bullets.map((bullet) => `<li>${esc(bullet)}</li>`).join("")}</ul></details></div></article>`).join("")}</div>`;
+}
+
+function projectIndexHTML(projectPageOf) {
     const categories = ["All", ...new Set(projects.map((project) => project.category))];
-    $("#projectFilters").innerHTML = categories.map((category, index) => `<button class="filter-button ${index === 0 ? "active" : ""}" type="button" data-filter="${category}">${category}</button>`).join("");
-    $("#projectFilters").addEventListener("click", (event) => {
-        const button = event.target.closest(".filter-button");
-        if (!button) return;
-        document.querySelectorAll(".filter-button").forEach((item) => item.classList.remove("active"));
-        button.classList.add("active");
-        renderProjects();
+    return `${heading("04 / Selected projects", "Work shaped by <em>practical problems.</em>", "Three highlighted projects first, then the rest — filter by area or search by name.")}
+    <div class="project-toolbar">
+        <label class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input class="js-project-search" type="search" placeholder="Search projects..." aria-label="Search projects"></label>
+        <div class="filter-list" role="group" aria-label="Filter projects">${categories.map((category) => `<button class="filter-button${category === "All" ? " active" : ""}" type="button" data-filter="${esc(category)}">${esc(category)}</button>`).join("")}</div>
+    </div>
+    <ol class="project-index">${projects.map((project) => `<li data-category="${esc(project.category)}" data-search="${esc([project.name, project.category, project.problem, project.contribution, ...project.tags].join(" ").toLowerCase())}"><button type="button" data-goto-page="${projectPageOf[project.number]}"><span class="pi-num">${project.number}</span><span class="pi-name">${esc(project.name)}</span><span class="pi-cat">${esc(project.category)}</span><span class="pi-page">p. ${projectPageOf[project.number]}</span></button></li>`).join("")}</ol>
+    <p class="empty-state js-projects-empty" hidden>No projects match those filters.</p>`;
+}
+
+function projectCard(project) {
+    const repo = project.repo ? `<div class="project-links"><a href="${githubBase}${project.repo}" target="_blank" rel="noreferrer">GitHub <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>` : `<p class="unverified">Links not published</p>`;
+    return `<article class="project-card${Number(project.number) <= 3 ? " project-highlight" : ""}">
+        <div class="project-top"><span class="project-number">${project.number} / 15</span><i class="project-icon fa-solid ${iconForCategory[project.category] || iconForCategory.Other}" aria-hidden="true"></i></div>
+        <p class="project-category">${esc(project.category)}</p>
+        <h3>${esc(project.name)}</h3>
+        <p class="project-problem"><strong>Problem:</strong> ${esc(project.problem)}</p>
+        <p><strong>Contribution:</strong> ${esc(project.contribution)}</p>
+        <div class="project-tags">${project.tags.map((tag) => `<span class="tag">${esc(tag)}</span>`).join("")}</div>
+        ${project.evidence ? `<p class="project-evidence"><i class="fa-solid fa-circle-check"></i> ${esc(project.evidence)}</p>` : ""}
+        ${repo}
+    </article>`;
+}
+
+function leadershipHTML(from, to, first) {
+    const top = first ? heading("05 / Leadership & recognition", "Contributing beyond the <em>code.</em>") : "";
+    return `${top}<div class="leadership-grid">${leadership.slice(from, to).map(([title, meta, description, icon]) => `<article class="leadership-card"><i class="fa-solid ${icon}" aria-hidden="true"></i><h3>${esc(title)}</h3><p class="experience-meta">${esc(meta)}</p><p>${esc(description)}</p></article>`).join("")}</div>`;
+}
+
+function certificationsHTML() {
+    return `${heading("06 / Certifications", "Continuous learning with <em>purpose.</em>", "Selected credentials and learning milestones, listed with the issuing organization where available.")}
+    <label class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input class="js-cert-search" type="search" placeholder="Search certifications..." aria-label="Search certifications"></label>
+    <div class="certifications-grid">${certifications.map(([name, issuer]) => `<article class="cert-card" data-search="${esc(`${name} ${issuer}`.toLowerCase())}"><h3>${esc(name)}</h3><p>${esc(issuer)}</p></article>`).join("")}</div>
+    <p class="empty-state js-certs-empty" hidden>No certifications match that search.</p>`;
+}
+
+function contactHTML() {
+    return `${heading("07 / Contact", "Have a problem worth <em>solving?</em>", "For opportunities, collaborations, or a thoughtful exchange, reach out directly.")}
+    <a class="email-link" href="mailto:shreeyas010@gmail.com">shreeyas010@gmail.com <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+    <form class="contact-card js-contact-form" novalidate>
+        <div class="contact-card-top"><span>Let’s connect</span><i class="fa-regular fa-paper-plane"></i></div>
+        <p>Share a little about your project or opportunity and I’ll get back to you.</p>
+        <div class="form-row">
+            <div class="form-field"><label>Your name<input name="name" type="text" autocomplete="name" placeholder="Your name" required></label></div>
+            <div class="form-field"><label>Your email<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label></div>
+        </div>
+        <div class="form-field"><label>Your message<textarea name="message" rows="3" placeholder="Tell me what you’re working on..." required></textarea></label></div>
+        <button class="button button-primary" type="submit">Send email <i class="fa-regular fa-envelope"></i></button>
+        <span class="copy-status js-contact-status" role="status" aria-live="polite"></span>
+    </form>`;
+}
+
+function colophonHTML() {
+    return `<div class="colophon">
+        <span class="fleuron" aria-hidden="true">❦</span>
+        <div class="monogram ink"><span>SS</span></div>
+        <p>© 2026 Shreeya S</p>
+        <p>Software developer · <a href="https://github.com/shreeyasriram10/SHREE-PORTFOLIO" target="_blank" rel="noreferrer">source on GitHub</a></p>
+    </div>`;
+}
+
+/* ---------- Page list ---------- */
+function buildPageList() {
+    const list = [];
+    const add = (section, kind, render) => list.push({ section, kind, render });
+    add("cover", "cover", coverHTML);
+    add("home", "endpaper", portraitHTML);
+    add("home", "page", homeHTML);
+    add("contents", "page", contentsHTML);
+    add("about", "page", aboutHTML);
+    add("skills", "page", () => skillsHTML(0, 4, true));
+    add("skills", "page", () => skillsHTML(4, skillGroups.length, false));
+    add("experience", "page", () => experienceHTML(0, 3, true));
+    add("experience", "page", () => experienceHTML(3, experiences.length, false));
+    const indexEntry = { section: "projects", kind: "page" };
+    list.push(indexEntry);
+    const projectPageOf = {};
+    for (let i = 0; i < projects.length; i += PROJECTS_PER_PAGE) {
+        const chunk = projects.slice(i, i + PROJECTS_PER_PAGE);
+        chunk.forEach((project) => { projectPageOf[project.number] = list.length; });
+        add("projects", "page", () => chunk.map(projectCard).join(""));
+    }
+    indexEntry.render = () => projectIndexHTML(projectPageOf);
+    add("leadership", "page", () => leadershipHTML(0, 4, true));
+    add("leadership", "page", () => leadershipHTML(4, leadership.length, false));
+    add("certifications", "page", certificationsHTML);
+    add("contact", "page", contactHTML);
+    add("end", "page", colophonHTML);
+    if (list.length % 2 === 0) add("end", "endpaper", () => "");
+    add("end", "backcover", backCoverHTML);
+
+    sectionStart = {};
+    list.forEach((page, index) => { if (!(page.section in sectionStart)) sectionStart[page.section] = index; });
+    return list;
+}
+
+function pageFace(page, index, side) {
+    if (page.kind === "cover" || page.kind === "backcover") {
+        return `<div class="face-inner kind-${page.kind}">${page.render()}</div>`;
+    }
+    const running = side === "left" ? "Shreeya S" : SECTION_LABELS[page.section];
+    const isLast = index === pages.length - 2;
+    const corner = side === "right"
+        ? `<button class="corner corner-next" type="button" data-dir="next" aria-label="Next page" tabindex="-1"></button>`
+        : `<button class="corner corner-prev" type="button" data-dir="prev" aria-label="Previous page" tabindex="-1"></button>`;
+    return `<div class="face-inner kind-${page.kind} section-${page.section}">
+        ${page.kind === "page" ? `<div class="running"><span>${esc(running)}</span></div>` : ""}
+        <div class="page-body">${page.render()}</div>
+        ${page.kind === "page" ? `<div class="folio">${index}</div>` : ""}
+        ${isLast && side === "right" ? "" : corner}
+    </div>`;
+}
+
+/* ---------- Layout ---------- */
+const book = $("#book");
+const bookWrap = $("#bookWrap");
+let leaves = [];
+let sheets = [];
+
+function computeSize() {
+    const vw = Math.min(document.documentElement.clientWidth || window.innerWidth, window.innerWidth);
+    const vh = Math.min(document.documentElement.clientHeight || window.innerHeight, window.visualViewport ? window.visualViewport.height : window.innerHeight);
+    const desktop = vw >= 980 && vh >= 560;
+    const root = document.documentElement.style;
+    if (desktop) {
+        let ph = Math.min(vh - 168, 900);
+        let pw = Math.min(ph * 0.74, (vw - 200) / 2);
+        ph = Math.min(ph, pw / 0.64);
+        root.setProperty("--pw", `${Math.round(pw)}px`);
+        root.setProperty("--ph", `${Math.round(ph)}px`);
+        root.setProperty("--k", Math.max(0.74, Math.min(1.08, pw / 560)).toFixed(3));
+    } else {
+        const pw = Math.min(vw - 24, 560);
+        const ph = Math.max(460, vh - 200);
+        root.setProperty("--pw", `${Math.round(pw)}px`);
+        root.setProperty("--ph", `${Math.round(ph)}px`);
+        root.setProperty("--k", Math.max(0.84, Math.min(1, pw / 470)).toFixed(3));
+    }
+    return desktop ? "spread" : "single";
+}
+
+function build(mode) {
+    pages = buildPageList();
+    book.innerHTML = "";
+    leaves = [];
+    sheets = [];
+    book.className = `book mode-${mode}`;
+    if (mode === "spread") {
+        book.insertAdjacentHTML("beforeend", `<div class="board board-left"></div><div class="board board-right"></div><div class="stack stack-left"></div><div class="stack stack-right"></div><div class="spine-shadow"></div><div class="ribbon" aria-hidden="true"><span></span></div>`);
+        for (let i = 0; i < pages.length; i += 2) {
+            const leaf = document.createElement("div");
+            leaf.className = "leaf";
+            leaf.dataset.leaf = String(i / 2);
+            leaf.innerHTML = `<div class="face front ${pages[i].kind === "cover" ? "is-cover" : ""}" data-page="${i}">${pageFace(pages[i], i, "right")}</div>
+                <div class="face back ${pages[i + 1].kind === "backcover" ? "is-cover" : ""}" data-page="${i + 1}">${pageFace(pages[i + 1], i + 1, "left")}</div>`;
+            book.appendChild(leaf);
+            leaves.push(leaf);
+        }
+    } else {
+        pages.forEach((page, index) => {
+            const sheet = document.createElement("div");
+            sheet.className = `sheet face ${page.kind === "cover" || page.kind === "backcover" ? "is-cover" : ""}`;
+            sheet.dataset.page = String(index);
+            sheet.innerHTML = pageFace(page, index, "right").replace(/<button class="corner[^>]*><\/button>/, "");
+            book.appendChild(sheet);
+            sheets.push(sheet);
+        });
+    }
+    restoreInputs();
+    applyFilters();
+}
+
+/* ---------- State + rendering ---------- */
+const totalLeaves = () => leaves.length;
+const visiblePages = () => {
+    if (state.mode === "single") return [state.page];
+    const f = state.flipped, list = [];
+    if (f > 0) list.push(2 * f - 1);
+    if (f < totalLeaves()) list.push(2 * f);
+    return list;
+};
+const currentPage = () => {
+    const visible = visiblePages();
+    const right = visible[visible.length - 1];
+    if (visible.length === 1) return right;
+    return pages[right].kind === "page" && pages[right].section !== "end" ? right : visible[0];
+};
+
+function leafZ(i) { return i < state.flipped ? 10 + i : 10 + totalLeaves() - i; }
+
+function renderSpread(animate = true, applyLeaves = true) {
+    const n = totalLeaves();
+    if (applyLeaves) leaves.forEach((leaf, i) => {
+        leaf.classList.toggle("flipped", i < state.flipped);
+        if (!leaf.classList.contains("turning")) leaf.style.zIndex = leafZ(i);
+    });
+    book.classList.toggle("closed-front", state.flipped === 0);
+    book.classList.toggle("closed-back", state.flipped === n);
+    // Page-edge thickness on either side reflects how far through the book the reader is
+    const leftLayers = Math.round((state.flipped / n) * 7);
+    const rightLayers = Math.round(((n - state.flipped) / n) * 7);
+    const edges = (count, dir) => Array.from({ length: count }, (_, k) => `${dir * (k + 1)}px ${k + 1}px 0 ${k % 2 ? "#e6d6c4" : "#f7eee2"}`).join(",") || "none";
+    $(".stack-left", book).style.boxShadow = edges(leftLayers, -1);
+    $(".stack-right", book).style.boxShadow = edges(rightLayers, 1);
+    if (!animate) leaves.forEach((leaf) => leaf.classList.add("instant"));
+    requestAnimationFrame(() => leaves.forEach((leaf) => leaf.classList.remove("instant")));
+}
+
+function renderSingle(direction) {
+    sheets.forEach((sheet, i) => {
+        const wasCurrent = sheet.classList.contains("current");
+        const isCurrent = i === state.page;
+        sheet.classList.remove("turn-out-next", "turn-out-prev", "turn-in-next", "turn-in-prev");
+        if (direction && wasCurrent && !isCurrent) {
+            sheet.classList.add(direction > 0 ? "turn-out-next" : "turn-out-prev");
+            setTimeout(() => sheet.classList.remove("turn-out-next", "turn-out-prev"), 750);
+        }
+        if (direction && isCurrent && !wasCurrent) sheet.classList.add(direction > 0 ? "turn-in-next" : "turn-in-prev");
+        sheet.classList.toggle("current", isCurrent);
     });
 }
 
-function renderLeadership() {
-    $("#leadershipGrid").innerHTML = leadership.map(([title, meta, description, icon]) => `<article class="leadership-card reveal visible"><i class="fa-solid ${icon}" aria-hidden="true"></i><h3>${title}</h3><p class="experience-meta">${meta}</p><p>${description}</p></article>`).join("");
-}
-
-function renderCertifications(query = "") {
-    const filtered = certifications.filter(([name, issuer]) => `${name} ${issuer}`.toLowerCase().includes(query.toLowerCase().trim()));
-    $("#certificationsGrid").innerHTML = filtered.map(([name, issuer]) => `<article class="cert-card reveal visible"><h3>${name}</h3><p>${issuer}</p></article>`).join("");
-    $("#certsEmpty").hidden = filtered.length > 0;
-}
-
-function setupNavigation() {
-    const toggle = $(".menu-toggle");
-    const menu = $("#site-menu");
-    toggle.addEventListener("click", () => {
-        const open = menu.classList.toggle("open");
-        toggle.setAttribute("aria-expanded", String(open));
-        toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+function updateChrome() {
+    const visible = visiblePages();
+    $$(".face", book).forEach((face) => {
+        const show = visible.includes(Number(face.dataset.page));
+        face.inert = !show;
+        face.setAttribute("aria-hidden", String(!show));
     });
-    document.querySelectorAll(".nav-link").forEach((link) => link.addEventListener("click", () => {
-        menu.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-    }));
-    const sections = document.querySelectorAll("main section[id]");
-    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        document.querySelectorAll(".nav-link").forEach((link) => link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`));
-    }), { rootMargin: "-30% 0px -60% 0px" });
-    sections.forEach((section) => observer.observe(section));
+    const page = currentPage();
+    const section = pages[page].section;
+    const lastIndex = pages.length - 1;
+    const atStart = state.mode === "single" ? state.page === 0 : state.flipped === 0;
+    const atEnd = state.mode === "single" ? state.page === lastIndex : state.flipped === totalLeaves();
+    $("#prevBtn").disabled = atStart;
+    $("#nextBtn").disabled = atEnd;
+    let label;
+    if (atStart) label = "Cover";
+    else if (atEnd) label = "Back cover";
+    else if (state.mode === "spread") label = visible.filter((p) => pages[p].kind === "page").map((p) => p).join("–") || "Endpapers";
+    else label = pages[page].kind === "page" ? String(page) : "Endpaper";
+    const contentPages = lastIndex - 1;
+    $("#readerCount").textContent = atStart || atEnd || !/\d/.test(label) ? label : `Page ${label} of ${contentPages}`;
+    $("#readerSection").textContent = atStart ? "Shreeya S · Portfolio" : (SECTION_LABELS[section] || "Shreeya S");
+    const progress = state.mode === "single" ? state.page / lastIndex : state.flipped / totalLeaves();
+    $("#readerProgress").style.width = `${progress * 100}%`;
+    $$(".bookmark").forEach((mark) => {
+        const active = mark.dataset.goto === section;
+        mark.classList.toggle("active", active);
+        if (active) mark.setAttribute("aria-current", "page"); else mark.removeAttribute("aria-current");
+    });
+    document.body.classList.toggle("is-closed", atStart || atEnd);
+    if (BOOKMARKS.includes(section) || section === "contents") history.replaceState(null, "", `#${section}`);
+    else if (atStart) history.replaceState(null, "", location.pathname + location.search);
 }
 
-function setupInteractions() {
-    $("#skillSearch").addEventListener("input", (event) => renderSkills(event.target.value));
-    $("#projectSearch").addEventListener("input", renderProjects);
-    $("#certSearch").addEventListener("input", (event) => renderCertifications(event.target.value));
-    $("#contactForm").addEventListener("submit", (event) => {
+/* ---------- Navigation ---------- */
+const TURN_MS = reduceMotion ? 0 : 1000;
+
+function flipTo(target) {
+    const n = totalLeaves();
+    target = Math.max(0, Math.min(n, target));
+    if (target === state.flipped) return;
+    const forward = target > state.flipped;
+    const order = [];
+    if (forward) for (let i = state.flipped; i < target; i++) order.push(i);
+    else for (let i = state.flipped - 1; i >= target; i--) order.push(i);
+    const stagger = order.length > 1 ? Math.max(45, 260 / order.length) : 0;
+    order.forEach((i, k) => {
+        const leaf = leaves[i];
+        setTimeout(() => {
+            leaf.style.zIndex = String(100 + (forward ? i : n - i));
+            leaf.classList.add("turning");
+            leaf.classList.toggle("flipped", forward);
+            clearTimeout(leaf._turnTimer);
+            leaf._turnTimer = setTimeout(() => {
+                leaf.classList.remove("turning");
+                leaf.style.zIndex = leafZ(i);
+            }, TURN_MS + 40);
+        }, reduceMotion ? 0 : k * stagger);
+    });
+    state.flipped = target;
+    renderSpread(true, false);
+    updateChrome();
+}
+
+function goToPage(index) {
+    index = Math.max(0, Math.min(pages.length - 1, index));
+    if (state.mode === "single") {
+        if (index === state.page) return;
+        const direction = index > state.page ? 1 : -1;
+        state.page = index;
+        renderSingle(reduceMotion ? 0 : direction);
+        $$(".sheet.current .page-body", book).forEach((body) => { body.scrollTop = 0; });
+        updateChrome();
+    } else {
+        flipTo(Math.ceil(index / 2));
+    }
+}
+
+function goToSection(id) {
+    if (id in sectionStart) goToPage(sectionStart[id]);
+}
+
+function step(direction) {
+    if (state.mode === "single") goToPage(state.page + direction);
+    else flipTo(state.flipped + direction);
+}
+
+/* ---------- Filters (same behaviour as the original site) ---------- */
+function applyFilters() {
+    const skillQ = state.skillQ.toLowerCase().trim();
+    let anySkill = false;
+    $$(".skill-category", book).forEach((card) => {
+        const tags = $$(".skill-tag", card);
+        let match = false;
+        tags.forEach((tag) => { const ok = tag.dataset.skill.includes(skillQ); tag.hidden = !ok; match = match || ok; });
+        card.hidden = !match;
+        anySkill = anySkill || match;
+    });
+    $$(".js-skills-empty", book).forEach((el) => { el.hidden = anySkill; });
+
+    const projQ = state.projQ.toLowerCase().trim();
+    let anyProject = false;
+    $$(".project-index li", book).forEach((item) => {
+        const ok = (state.projFilter === "All" || item.dataset.category === state.projFilter) && item.dataset.search.includes(projQ);
+        item.hidden = !ok;
+        anyProject = anyProject || ok;
+    });
+    $$(".js-projects-empty", book).forEach((el) => { el.hidden = anyProject; });
+    $$(".filter-button", book).forEach((button) => button.classList.toggle("active", button.dataset.filter === state.projFilter));
+
+    const certQ = state.certQ.toLowerCase().trim();
+    let anyCert = false;
+    $$(".cert-card", book).forEach((card) => { const ok = card.dataset.search.includes(certQ); card.hidden = !ok; anyCert = anyCert || ok; });
+    $$(".js-certs-empty", book).forEach((el) => { el.hidden = anyCert; });
+}
+
+function restoreInputs() {
+    $$(".js-skill-search", book).forEach((input) => { input.value = state.skillQ; });
+    $$(".js-project-search", book).forEach((input) => { input.value = state.projQ; });
+    $$(".js-cert-search", book).forEach((input) => { input.value = state.certQ; });
+}
+
+/* ---------- Events ---------- */
+function bindEvents() {
+    document.addEventListener("click", (event) => {
+        const go = event.target.closest("[data-goto]");
+        if (go) {
+            event.preventDefault();
+            const id = go.dataset.goto;
+            goToSection(id === "contents" ? "contents" : id);
+            return;
+        }
+        const goPage = event.target.closest("[data-goto-page]");
+        if (goPage) { goToPage(Number(goPage.dataset.gotoPage)); return; }
+        const corner = event.target.closest(".corner");
+        if (corner) { step(corner.dataset.dir === "next" ? 1 : -1); return; }
+        const filter = event.target.closest(".filter-button");
+        if (filter) { state.projFilter = filter.dataset.filter; applyFilters(); return; }
+        if (state.mode === "spread" && event.target.closest(".leaf .is-cover") && !event.target.closest("a, button")) {
+            step(state.flipped === 0 ? 1 : -1);
+        }
+    });
+
+    document.addEventListener("input", (event) => {
+        const t = event.target;
+        if (t.matches(".js-skill-search")) state.skillQ = t.value;
+        else if (t.matches(".js-project-search")) state.projQ = t.value;
+        else if (t.matches(".js-cert-search")) state.certQ = t.value;
+        else return;
+        applyFilters();
+    });
+
+    document.addEventListener("submit", (event) => {
+        const form = event.target.closest(".js-contact-form");
+        if (!form) return;
         event.preventDefault();
-        const form = event.currentTarget;
         const name = form.elements.name.value.trim();
         const email = form.elements.email.value.trim();
         const message = form.elements.message.value.trim();
-        const status = $("#contactStatus");
-
+        const status = $(".js-contact-status", form);
         if (!name || !email || !message || !form.elements.email.validity.valid) {
             status.textContent = "Please enter your name, a valid email, and a message.";
             return;
         }
-
         const subject = encodeURIComponent(`Hello from ${name}`);
         const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
         window.location.href = `mailto:shreeyas010@gmail.com?subject=${subject}&body=${body}`;
         status.textContent = "Opening your email app with your message.";
         form.reset();
     });
-    window.addEventListener("scroll", () => {
-        const height = document.documentElement.scrollHeight - window.innerHeight;
-        $("#scrollProgress").style.width = `${height > 0 ? (window.scrollY / height) * 100 : 0}%`;
-    }, { passive: true });
-    const revealObserver = new IntersectionObserver((entries) => entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            revealObserver.unobserve(entry.target);
-        }
-    }), { threshold: .08 });
-    document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+
+    $("#prevBtn").addEventListener("click", () => step(-1));
+    $("#nextBtn").addEventListener("click", () => step(1));
+
+    document.addEventListener("keydown", (event) => {
+        if (event.target.closest("input, textarea, select, [contenteditable]")) return;
+        if (event.key === "ArrowRight" || event.key === "PageDown") { event.preventDefault(); step(1); }
+        else if (event.key === "ArrowLeft" || event.key === "PageUp") { event.preventDefault(); step(-1); }
+        else if (event.key === "Home") { goToPage(0); }
+        else if (event.key === "End") { goToPage(pages.length - 1); }
+    });
+
+    // Swipe to turn on touch screens
+    let startX = 0, startY = 0, tracking = false;
+    const stage = $("#stage");
+    stage.addEventListener("pointerdown", (event) => {
+        if (event.pointerType === "mouse" || event.target.closest("input, textarea, button, a, summary, label")) return;
+        tracking = true; startX = event.clientX; startY = event.clientY;
+    });
+    stage.addEventListener("pointerup", (event) => {
+        if (!tracking) return;
+        tracking = false;
+        const dx = event.clientX - startX, dy = event.clientY - startY;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) step(dx < 0 ? 1 : -1);
+    });
+
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+            const before = state.mode;
+            const page = before === "single" ? state.page : (state.flipped === 0 ? 0 : 2 * state.flipped - 1);
+            const mode = computeSize();
+            if (mode !== before) setMode(mode, page, false);
+        }, 120);
+    });
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-    renderSkills();
-    renderExperience();
-    renderFilters();
-    renderProjects();
-    renderLeadership();
-    renderCertifications();
-    setupNavigation();
-    setupInteractions();
-});
+function renderBookmarks() {
+    $("#bookmarks").innerHTML = BOOKMARKS.map((id, i) => `<button class="bookmark tone-${i % 4}" type="button" data-goto="${id}"><span>${SECTION_LABELS[id]}</span></button>`).join("");
+}
+
+function setMode(mode, page, animate) {
+    state.mode = mode;
+    build(mode);
+    document.body.dataset.mode = mode;
+    if (mode === "single") {
+        state.page = page;
+        renderSingle(0);
+    } else {
+        state.flipped = Math.ceil(page / 2);
+        renderSpread(animate);
+    }
+    updateChrome();
+}
+
+function init() {
+    const hash = location.hash.replace("#", "");
+    renderBookmarks();
+    const mode = computeSize();
+    setMode(mode, 0, false);
+    bindEvents();
+    if (hash && (hash in sectionStart)) {
+        setTimeout(() => goToSection(hash), reduceMotion ? 0 : 500);
+    }
+    setTimeout(() => $("#hint").classList.add("fade"), 6000);
+}
+
+init();
