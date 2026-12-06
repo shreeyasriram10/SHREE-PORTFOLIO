@@ -13,8 +13,8 @@ const skillGroups = [
 ];
 
 const experiences = [
-    { date: "Jul 2026 — Aug 2026", role: "Full Stack Developer Intern", org: "CodeShip Private Limited", mode: "On-site", bullets: ["Contributed to full-stack development work in an on-site engineering environment.", "Detailed project outcomes were not included in the supplied resume, so no unverified metrics are claimed."] },
-    { date: "Apr 2026 — present", role: "Research Intern", org: "SRM Institute of Science and Technology, Ramapuram", mode: "On-site", bullets: ["Contributing to a research role alongside academic work.", "Project-specific methods and outcomes were not included in the supplied resume, so this entry stays factual and scoped."] },
+    { date: "Jul 2026 — Aug 2026", role: "Full Stack Developer Intern", org: "CodeShip Private Limited", mode: "On-site", bullets: ["Contributed to full-stack development work as part of an on-site engineering team."] },
+    { date: "Apr 2026 — present", role: "Research Intern", org: "SRM Institute of Science and Technology, Ramapuram", mode: "On-site", bullets: ["Working in a research role at SRM IST, Ramapuram, alongside coursework."] },
     { date: "Nov 2025 — Apr 2026", role: "Web Development Intern", org: "Dezprox LLP", mode: "Remote", bullets: ["Built and maintained responsive, cross-browser pages with HTML5, CSS3, and JavaScript.", "Implemented component-based design patterns and debugged client-facing solutions."] },
     { date: "Jun 2025 — Jul 2025", role: "Artificial Intelligence Intern", org: "TMIS", mode: "Remote", bullets: ["Developed AI applications for real-world problems using Python, TensorFlow, and machine-learning frameworks.", "Gained end-to-end exposure to model deployment workflows and implementation practices."] },
     { date: "Jun 2025 — Jul 2025", role: "Full Stack Development Intern", org: "Decodelabs", mode: "Remote", bullets: ["Contributed to ongoing projects in a remote team environment using full-stack development skills.", "Collaborated with the team across implementation tasks and project delivery."] },
@@ -22,33 +22,33 @@ const experiences = [
 ];
 
 const projects = [
-    { name: "EcoGrid AI", category: "AI / ML", problem: "Renewable-energy teams need a clearer way to balance generation, storage, and demand.", contribution: "Built as an AI-powered renewable-energy optimization platform with a server-backed application structure.", tags: ["Node.js", "Express", "JavaScript", "AI"], repo: "ecogrid-ai" },
-    { name: "Offline Transaction / OFFPAY", category: "Full-stack", problem: "People need a way to record and verify peer-to-peer payments when connectivity is unreliable.", contribution: "Designed an offline-first transaction flow with trust scoring, promise tokens, and an explainable decision path.", tags: ["JavaScript", "HTML", "CSS"], repo: "offline-transaction" },
-    { name: "Loha Drishti", category: "AI / ML", problem: "Freight and procurement teams need decision support for cargo, vessel, route, and contract choices.", contribution: "Defined a decision-support cockpit blueprint with scenario planning, composite scoring, and a computed fallback recommendation.", tags: ["Next.js", "REST APIs", "Decision support"], repo: "LOHA-DRISHTI", evidence: "Architecture blueprint documented in the repository." },
-    { name: "Herva AI", category: "AI / ML", problem: "AI project listed in the public portfolio inventory.", contribution: "Project details and implementation evidence are not documented in the current portfolio record.", tags: ["AI", "Web"] },
-    { name: "Luxora AI Beauty", category: "AI / ML", problem: "AI beauty project listed in the public portfolio inventory.", contribution: "Project details and implementation evidence are not documented in the current portfolio record.", tags: ["AI", "Web"], repo: "luxora-ai-beauty" },
-    { name: "Bhoorakshak AI", category: "AI / ML", problem: "AI social-impact project listed in the public portfolio inventory.", contribution: "Project details and implementation evidence are not documented in the current portfolio record.", tags: ["AI", "Social impact"], repo: "boorakshak-ai" },
-    { name: "Deepfake TruthLens", category: "AI / ML", problem: "Viewers need help identifying manipulated media.", contribution: "Explored a computer-vision workflow for preprocessing and model evaluation.", tags: ["Python", "C", "OpenCV", "HTML"], repo: "deepfake-truthlens" },
-    { name: "SmartSpend AI", category: "Full-stack", problem: "People need a clearer way to understand and improve spending habits.", contribution: "Built a web project around AI-assisted personal spending workflows.", tags: ["AI", "Web"], repo: "smart-spend-ai" },
+    { name: "EcoGrid AI", category: "Full-stack", problem: "Renewable-energy teams need a clearer way to balance generation, storage, and demand.", contribution: "Built a microgrid dashboard with physics-based solar and wind estimates, battery scheduling and what-if scenarios, served by an Express REST API.", tags: ["Node.js", "Express", "JavaScript", "Chart.js"], repo: "ecogrid-ai" },
+    { name: "Offline Transaction / OFFPAY", category: "Full-stack", problem: "People need a way to record and verify peer-to-peer payments when connectivity is unreliable.", contribution: "Designed an offline-first payment flow with promise tokens, rule-based trust checks and simulated bank sync once back online.", tags: ["Node.js", "Express", "JavaScript"], repo: "offline-transaction" },
+    { name: "Loha Drishti", category: "AI / ML", problem: "Steel-industry freight teams need decision support for cargo, vessel and port choices.", contribution: "Team project for Smart India Hackathon: a FastAPI and scikit-learn platform that ranks vessel class and discharge port by cost and risk, with role-based access and an automated test suite.", tags: ["FastAPI", "scikit-learn", "SQLAlchemy", "pytest"], repo: "SIH-INTERNAL-HACKATHON", evidence: "Live demo: loha-drishti-blue.vercel.app" },
+    { name: "Herva AI", category: "AI / ML", problem: "An AI-assisted web application.", contribution: "Details and a walkthrough are available on request.", tags: ["AI", "Web"] },
+    { name: "Luxora AI Beauty", category: "Web applications", problem: "Shoppers want skin and hair routines that fit them without wading through generic advice.", contribution: "Built a concept landing page with a rule-based routine builder, image preview and a 3D hero in React and Three.js.", tags: ["React", "Three.js", "Tailwind CSS"], repo: "luxora-ai-beauty" },
+    { name: "Bhoorakshak AI", category: "Social impact", problem: "Disaster teams need an early view of landslide risk across districts.", contribution: "Built a landslide early-warning dashboard prototype with rule-based risk scoring, risk zones on a Leaflet map and analytics charts.", tags: ["React", "TypeScript", "Leaflet", "Recharts"], repo: "boorakshak-ai" },
+    { name: "Deepfake TruthLens", category: "AI / ML", problem: "Viewers need help identifying manipulated media.", contribution: "Designed a front-end prototype of a deepfake-detection app: upload flow, analysis report views and 3D visuals (results are simulated).", tags: ["React", "TypeScript", "Three.js"], repo: "deepfake-truthlens" },
+    { name: "SmartSpend AI", category: "Full-stack", problem: "People need a clearer way to understand and improve spending habits.", contribution: "Built a personal finance tracker with transactions, budgets, a savings goal and rule-based spending insights, stored locally in the browser.", tags: ["JavaScript", "HTML", "CSS"], repo: "smart-spend-ai" },
     { name: "MindBuddy", category: "Web applications", problem: "People need accessible, easy-to-use mental-health support resources.", contribution: "Built a responsive interface with cross-browser usability in mind.", tags: ["HTML", "CSS", "JavaScript"], repo: "mindbuddy" },
     { name: "SheRise", category: "Social impact", problem: "Women need accessible health and empowerment resources.", contribution: "Built a responsive web application with dynamic content and accessible design.", tags: ["HTML", "CSS", "JavaScript"], repo: "Sherise-women" },
-    { name: "Heart Whisper Pal", category: "Web applications", problem: "Web project listed in the public portfolio inventory.", contribution: "Project details and implementation evidence are not documented in the current portfolio record.", tags: ["Web"], repo: "heart-whisper-pal" },
-    { name: "E-Commerce & Sales Analysis", category: "Data analysis", problem: "Teams need visibility into sales trends and customer insights.", contribution: "Retained as a data-analysis project in the existing portfolio inventory.", tags: ["Python", "JavaScript", "Data analysis"] },
-    { name: "Driving Licence Management System", category: "Full-stack", problem: "Licence records need a structured digital management workflow.", contribution: "Retained as a Java and HTML project in the existing portfolio inventory.", tags: ["Java", "HTML"] },
-    { name: "Student Management System", category: "Other", problem: "Campus records need structured storage and retrieval.", contribution: "Retained as a C and C++ project in the existing portfolio inventory.", tags: ["C", "C++"] },
-    { name: "Truxify", category: "Full-stack", problem: "Logistics operations need a focused digital platform.", contribution: "Public open-source logistics repository identified during the portfolio inventory.", tags: ["Flutter", "Open source"], repo: "Truxify" }
+    { name: "Heart Whisper Pal", category: "Web applications", problem: "A supportive companion web app.", contribution: "Details and a walkthrough are available on request.", tags: ["Web"] },
+    { name: "E-Commerce & Sales Analysis", category: "Data analysis", problem: "Teams need visibility into sales trends and customer insights.", contribution: "Analysed sales data to surface trends and customer insights.", tags: ["Python", "JavaScript", "Data analysis"] },
+    { name: "Driving Licence Management System", category: "Full-stack", problem: "Licence records need a structured digital management workflow.", contribution: "Built a Java and HTML application for managing licence records.", tags: ["Java", "HTML"] },
+    { name: "Student Management System", category: "Other", problem: "Campus records need structured storage and retrieval.", contribution: "Built a C and C++ program for storing and retrieving student records.", tags: ["C", "C++"] },
+    { name: "Truxify", category: "Full-stack", problem: "Logistics operations need a focused digital platform.", contribution: "Contributed to an open-source Flutter logistics platform.", tags: ["Flutter", "Open source"], repo: "Truxify" }
 ].map((project, index) => ({ ...project, number: String(index + 1).padStart(2, "0") }));
 
 const leadership = [
-    ["Smart India Hackathon", "Team Lead · 2024 & 2025", "Led solution design and cross-functional coordination; resume records a top-50 finalist recognition.", "fa-trophy"],
+    ["Smart India Hackathon", "Team Lead · 2024 & 2025", "Led solution design and team coordination; reached the top 50.", "fa-trophy"],
     ["TAMCAM Hackathon", "Pre-finalist", "Recognized among the top teams at the national-level hackathon.", "fa-medal"],
     ["WWT Women’s Hackathon", "Solo participant", "Managed the full project lifecycle from ideation through final presentation.", "fa-lightbulb"],
     ["Logic Play Technical Club", "Co-Lead", "Mentored 60+ students and organized technical workshops and coding events.", "fa-people-group"],
     ["THREX Hackathon at SRMSIT", "Top 20 finish", "Demonstrated competitive technical execution in a top-20 finish.", "fa-ranking-star"],
     ["DEFY Hackathon at VIT Chennai", "Team Lead", "Directed solution design and cross-functional team coordination.", "fa-users"],
-    ["Tamil Computing Club", "President", "Leadership role supplied in the portfolio brief; additional activity details need confirmation.", "fa-language"],
-    ["Elite Coders Summer of Code", "UI Components contributor · 2026", "Contribution supplied in the portfolio brief; specific merged work needs confirmation.", "fa-code-branch"],
-    ["Google Developer Program", "Learning and badges", "Learning participation and badges supplied in the portfolio brief.", "fa-google"]
+    ["Tamil Computing Club", "President", "Lead the college's Tamil Computing Club.", "fa-language"],
+    ["Elite Coders Summer of Code", "UI Components contributor · 2026", "Contributed UI components to open-source projects during the program.", "fa-code-branch"],
+    ["Google Developer Program", "Learning and badges", "Completed learning paths and earned badges.", "fa-google"]
 ];
 
 const certifications = [
@@ -159,9 +159,10 @@ function setupInteractions() {
             return;
         }
 
-        const whatsappMessage = encodeURIComponent(`Hi Shreeya, I'm ${name} (${email}).\n\n${message}`);
-        window.open(`https://wa.me/919840787075?text=${whatsappMessage}`, "_blank", "noopener,noreferrer");
-        status.textContent = "Opening WhatsApp with your message.";
+        const subject = encodeURIComponent(`Hello from ${name}`);
+        const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
+        window.location.href = `mailto:shreeyas010@gmail.com?subject=${subject}&body=${body}`;
+        status.textContent = "Opening your email app with your message.";
         form.reset();
     });
     window.addEventListener("scroll", () => {

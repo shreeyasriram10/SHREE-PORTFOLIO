@@ -11,7 +11,7 @@ Personal portfolio site for Shreeya S, a B.Tech CSE student at SRM IST Ramapuram
 - Skills, projects and certifications are rendered from data arrays in `script.js`, each with a live search box; projects also have category filters
 - Experience entries expand with `<details>` to show contributions
 - Resume download button (links to the PDF in the repo root)
-- Contact form that opens WhatsApp with the visitor's name, email and message pre-filled (no backend, nothing is stored)
+- Contact form that opens the visitor's email app with their name and message pre-filled (no backend, nothing is stored)
 - Scroll progress bar, skip-to-content link, mobile menu, `prefers-reduced-motion` support
 
 ## Run locally
