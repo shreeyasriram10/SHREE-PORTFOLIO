@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="Shreeya S is a Computer Science student and software developer building practical web applications and reliable digital products.">
-    <meta name="theme-color" content="#1d1215">
+    <meta name="theme-color" content="#191314">
     <meta property="og:title" content="Shreeya S | Software Developer">
     <meta property="og:description" content="Explore Shreeya's software projects, experience, technical skills, and leadership.">
     <meta property="og:type" content="website">
@@ -23,8 +23,8 @@
     <header class="topbar">
         <a class="brand" href="#home" data-goto="home" aria-label="Shreeya S home"><span>SS</span> Shreeya S</a>
         <div class="topbar-actions">
-            <button class="top-link" type="button" data-goto="contents"><i class="fa-solid fa-list-ul" aria-hidden="true"></i><span>Contents</span></button>
-            <a class="top-link top-resume" href="Shreeya updated resume for companies.pdf" download><i class="fa-solid fa-download" aria-hidden="true"></i><span>Download resume</span></a>
+            <button class="top-link" type="button" data-open-contents aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h11M4 17h16"/></svg><span>Contents</span></button>
+            <a class="top-link top-resume" href="Shreeya updated resume for companies.pdf" download><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg><span>Download resume</span></a>
         </div>
     </header>
 
@@ -38,16 +38,21 @@
         </div>
 
         <div class="controls" aria-label="Page navigation">
-            <button class="nav-btn" id="prevBtn" type="button" aria-label="Previous page"><i class="fa-solid fa-arrow-left"></i></button>
-            <div class="reader">
-                <span class="reader-section" id="readerSection">Cover</span>
-                <div class="reader-bar"><span id="readerProgress"></span></div>
+            <button class="nav-btn" id="prevBtn" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg></button>
+            <button class="reader" type="button" data-open-contents aria-haspopup="dialog" aria-label="Open contents">
+                <span class="reader-section" id="readerSection">Shreeya S</span>
+                <span class="reader-bar"><span id="readerProgress"></span></span>
                 <span class="reader-count" id="readerCount" aria-live="polite"></span>
-            </div>
-            <button class="nav-btn" id="nextBtn" type="button" aria-label="Next page"><i class="fa-solid fa-arrow-right"></i></button>
+            </button>
+            <button class="nav-btn" id="nextBtn" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg></button>
         </div>
-        <p class="hint" id="hint"><kbd>←</kbd> <kbd>→</kbd> to turn pages · click a page corner · swipe on touch</p>
     </main>
+
+    <dialog class="contents" id="contentsDialog" aria-labelledby="contentsTitle">
+        <div class="contents-head"><h2 id="contentsTitle">Contents</h2><button type="button" class="contents-close" data-close-contents aria-label="Close contents"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+        <ol class="contents-list" id="contentsList"></ol>
+        <p class="contents-foot">Use <kbd>←</kbd> <kbd>→</kbd>, the page corners, or swipe to turn pages.</p>
+    </dialog>
 
     <noscript><p class="noscript">This portfolio is an interactive book and needs JavaScript. You can reach Shreeya at <a href="mailto:shreeyas010@gmail.com">shreeyas010@gmail.com</a>.</p></noscript>
     <script src="script.js"></script>
